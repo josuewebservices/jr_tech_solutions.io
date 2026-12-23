@@ -9,7 +9,7 @@ import { FooterAndFloatingCTA } from './components/FooterAndFloatingCTA';
 
 export function App() {
   return (
-    <div className="min-h-screen bg-[#0B1120] text-slate-100">
+    <div className="min-h-screen bg-[#09090B] text-zinc-100">
       <Navbar />
       <main>
         <Hero />

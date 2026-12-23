@@ -41,7 +41,7 @@ export interface PublicTicket {
   depositPaid: number;
   balance: number;
   currency: string;
-  warrantyDays: number;
+  warrantyDays?: number;
   estimatedDelivery?: string;
   updatedAt: string;
 }
@@ -55,12 +55,12 @@ const DEMO_TICKETS: Record<string, PublicTicket> = {
     model: 'Galaxy A54 5G',
     status: 'ready',
     reportedIssue: 'Pantalla quebrada tras caída, sin imagen.',
-    diagnosis: 'Módulo OLED reemplazado y probado con éxito.',
+    diagnosis: 'Módulo OLED instalado. Listo para probarlo juntos al momento de retirar.',
     estimatedTotal: 700,
     depositPaid: 200,
     balance: 500,
     currency: 'Bs',
-    warrantyDays: 90,
+    warrantyDays: 0,
     estimatedDelivery: 'Hoy',
     updatedAt: new Date().toISOString()
   },
@@ -71,13 +71,13 @@ const DEMO_TICKETS: Record<string, PublicTicket> = {
     brand: 'HP',
     model: 'Pavilion 15-eg',
     status: 'in_repair',
-    reportedIssue: 'Muy lenta y se calienta.',
-    diagnosis: 'Limpieza interna, cambio de pasta térmica e instalación SSD NVMe 500GB.',
+    reportedIssue: 'Muy lenta y se calienta al trabajar.',
+    diagnosis: 'Limpieza interna, cambio de pasta térmica e instalación de SSD NVMe 500GB.',
     estimatedTotal: 700,
     depositPaid: 300,
     balance: 400,
     currency: 'Bs',
-    warrantyDays: 90,
+    warrantyDays: 0,
     estimatedDelivery: 'Mañana',
     updatedAt: new Date().toISOString()
   },
@@ -94,8 +94,25 @@ const DEMO_TICKETS: Record<string, PublicTicket> = {
     depositPaid: 0,
     balance: 500,
     currency: 'Bs',
-    warrantyDays: 60,
+    warrantyDays: 0,
     estimatedDelivery: '48 horas tras aprobación',
+    updatedAt: new Date().toISOString()
+  },
+  'JRT-1004': {
+    code: 'JRT-1004',
+    workshopName: 'Jr Tech Solutions',
+    deviceType: 'software',
+    brand: 'Windows 11',
+    model: 'Asus VivoBook 15',
+    status: 'delivered',
+    reportedIssue: 'Sistema lento, virus y necesidad de respaldo + Office.',
+    diagnosis: 'Respaldo completo, formateo limpio, drivers oficiales y optimización finalizada.',
+    estimatedTotal: 160,
+    depositPaid: 160,
+    balance: 0,
+    currency: 'Bs',
+    warrantyDays: 0,
+    estimatedDelivery: 'Entregado',
     updatedAt: new Date().toISOString()
   }
 };
@@ -114,7 +131,6 @@ export async function fetchPublicTicket(
     return { ticket: null, isDemoFallback: false };
   }
 
-  // Modo demostración si aún no se conectó Firebase
   return { ticket: DEMO_TICKETS[code] || null, isDemoFallback: true };
 }
 

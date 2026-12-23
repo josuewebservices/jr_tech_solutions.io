@@ -7,22 +7,18 @@ import {
   Laptop,
   MessageCircle,
   Smartphone,
-  Tablet
+  Tablet,
+  Terminal
 } from 'lucide-react';
 import {
   BRANDS_BY_DEVICE,
   BUSINESS,
+  DEVICE_LABELS,
   ISSUES_BY_DEVICE,
   waLink,
   type DeviceType
 } from '../data/catalog';
 import { submitPublicLead } from '../lib/firebase';
-
-const DEVICE_LABELS: Record<DeviceType, string> = {
-  phone: 'Celular',
-  tablet: 'Tablet',
-  computer: 'Laptop / PC'
-};
 
 export const QuickQuoteWizard: React.FC = () => {
   const [step, setStep] = useState<1 | 2 | 3>(1);
@@ -47,12 +43,12 @@ export const QuickQuoteWizard: React.FC = () => {
 
   const handleSendWhatsApp = async () => {
     const message = [
-      `Hola *${BUSINESS.name}*, quiero cotizar una reparación:`,
+      `Hola *${BUSINESS.name}*, quiero cotizar un servicio:`,
       ``,
-      `• Equipo: ${DEVICE_LABELS[device]}`,
-      `• Marca: ${brand || 'Por confirmar'}`,
-      model.trim() ? `• Modelo: ${model.trim()}` : '',
-      `• Falla: ${finalIssue}`,
+      `• Categoría: ${DEVICE_LABELS[device]}`,
+      `• Marca / Sistema: ${brand || 'Por confirmar'}`,
+      model.trim() ? `• Modelo / Detalle: ${model.trim()}` : '',
+      `• Solicitud / Falla: ${finalIssue}`,
       selectedIssueObj ? `• Ref. web vista: ${selectedIssueObj.priceRange}` : '',
       clientName.trim() ? `• Mi nombre: ${clientName.trim()}` : '',
       clientPhone.trim() ? `• Mi WhatsApp: ${clientPhone.trim()}` : ''
@@ -60,11 +56,9 @@ export const QuickQuoteWizard: React.FC = () => {
       .filter(Boolean)
       .join('\n');
 
-    // Abrir WhatsApp inmediatamente para no ser bloqueado por popup blockers
     window.open(waLink(message), '_blank', 'noopener,noreferrer');
     setSent(true);
 
-    // Guardar lead silenciosamente en Firestore si está configurado
     await submitPublicLead({
       deviceType: device,
       brand: brand || 'No especificada',
@@ -86,34 +80,34 @@ export const QuickQuoteWizard: React.FC = () => {
   };
 
   return (
-    <section id="cotizador" className="py-16 bg-slate-900/50 border-y border-slate-800/80">
+    <section id="cotizador" className="py-16 bg-zinc-950/60 border-y border-zinc-800/80">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-8 space-y-2">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-sky-400">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-amber-400">
             Cotizador Express
           </span>
-          <h2 className="text-2xl sm:text-4xl font-black text-white">
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-white">
             Obtén un precio estimado en 3 pasos
           </h2>
-          <p className="text-sm text-slate-400">
-            Elige tu equipo, cuéntanos la falla y te respondemos directo por WhatsApp.
+          <p className="text-sm text-zinc-400">
+            Elige tu equipo o servicio de sistemas y te respondemos directo por WhatsApp.
           </p>
         </div>
 
-        <div className="rounded-3xl bg-[#0F172A] border border-slate-800 p-5 sm:p-8 shadow-2xl">
+        <div className="rounded-3xl bg-[#111114] border border-zinc-800 p-5 sm:p-8 shadow-2xl shadow-black/40">
           {/* Progress indicator */}
           <div className="flex items-center justify-center gap-2 mb-7">
             {[1, 2, 3].map((n) => (
               <div key={n} className="flex items-center gap-2">
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black transition ${
-                    step >= n ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-slate-500'
+                    step >= n ? 'bg-amber-500 text-zinc-950' : 'bg-zinc-800 text-zinc-500'
                   }`}
                 >
                   {n}
                 </div>
                 {n < 3 && (
-                  <div className={`w-10 sm:w-16 h-1 rounded-full ${step > n ? 'bg-sky-500' : 'bg-slate-800'}`} />
+                  <div className={`w-10 sm:w-16 h-1 rounded-full ${step > n ? 'bg-amber-500' : 'bg-zinc-800'}`} />
                 )}
               </div>
             ))}
@@ -122,28 +116,29 @@ export const QuickQuoteWizard: React.FC = () => {
           {/* Step 1: Device */}
           {step === 1 && (
             <div className="space-y-4">
-              <p className="text-center font-bold text-slate-200 text-sm sm:text-base">
-                ¿Qué equipo necesitas reparar?
+              <p className="text-center font-bold text-zinc-200 text-sm sm:text-base">
+                ¿Qué equipo o servicio necesitas?
               </p>
-              <div className="grid sm:grid-cols-3 gap-3">
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {(
                   [
                     { id: 'phone', title: 'Celular', sub: 'Pantallas, baterías, carga', Icon: Smartphone },
                     { id: 'tablet', title: 'Tablet / iPad', sub: 'Táctil, batería, puertos', Icon: Tablet },
-                    { id: 'computer', title: 'Laptop o PC', sub: 'SSD, RAM, limpieza, Windows', Icon: Laptop }
+                    { id: 'computer', title: 'Laptop o PC', sub: 'SSD, RAM, térmica, pantalla', Icon: Laptop },
+                    { id: 'software', title: 'Sistemas', sub: 'Windows, virus, datos, web', Icon: Terminal }
                   ] as const
                 ).map(({ id, title, sub, Icon }) => (
                   <button
                     key={id}
                     type="button"
                     onClick={() => handleSelectDevice(id)}
-                    className="group rounded-2xl bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-sky-400 p-6 text-center transition active:scale-[0.98]"
+                    className="group rounded-2xl bg-zinc-900 hover:bg-zinc-800/90 border border-zinc-800 hover:border-amber-400/70 p-5 text-center transition active:scale-[0.98]"
                   >
-                    <div className="w-14 h-14 mx-auto rounded-2xl bg-sky-500/10 group-hover:bg-sky-500/20 flex items-center justify-center mb-3 transition">
-                      <Icon className="w-7 h-7 text-sky-400" />
+                    <div className="w-12 h-12 mx-auto rounded-2xl bg-amber-500/10 group-hover:bg-amber-500/20 flex items-center justify-center mb-3 transition">
+                      <Icon className="w-6 h-6 text-amber-400" />
                     </div>
-                    <p className="font-extrabold text-white text-base">{title}</p>
-                    <p className="text-xs text-slate-400 mt-1">{sub}</p>
+                    <p className="font-display font-bold text-white text-base">{title}</p>
+                    <p className="text-[11px] text-zinc-400 mt-1">{sub}</p>
                   </button>
                 ))}
               </div>
@@ -154,8 +149,8 @@ export const QuickQuoteWizard: React.FC = () => {
           {step === 2 && (
             <div className="space-y-5">
               <div>
-                <p className="text-xs font-extrabold uppercase text-sky-400 mb-2">
-                  Marca de tu {DEVICE_LABELS[device]}
+                <p className="text-xs font-extrabold uppercase text-amber-400 mb-2">
+                  {device === 'software' ? 'Sistema / Plataforma' : `Marca de tu ${DEVICE_LABELS[device]}`}
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {BRANDS_BY_DEVICE[device].map((b) => (
@@ -165,8 +160,8 @@ export const QuickQuoteWizard: React.FC = () => {
                       onClick={() => setBrand(b)}
                       className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
                         brand === b
-                          ? 'bg-sky-500 text-slate-950 border-sky-500'
-                          : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
+                          ? 'bg-amber-500 text-zinc-950 border-amber-500'
+                          : 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-zinc-600'
                       }`}
                     >
                       {b}
@@ -176,8 +171,8 @@ export const QuickQuoteWizard: React.FC = () => {
               </div>
 
               <div>
-                <p className="text-xs font-extrabold uppercase text-sky-400 mb-2">
-                  ¿Cuál es el problema?
+                <p className="text-xs font-extrabold uppercase text-amber-400 mb-2">
+                  ¿Qué necesitas resolver?
                 </p>
                 <div className="grid sm:grid-cols-2 gap-2">
                   {ISSUES_BY_DEVICE[device].map((iss) => (
@@ -190,12 +185,12 @@ export const QuickQuoteWizard: React.FC = () => {
                       }}
                       className={`rounded-xl p-3 border text-left transition ${
                         issueLabel === iss.label
-                          ? 'bg-sky-500/15 border-sky-400 text-white'
-                          : 'bg-slate-900 border-slate-700 text-slate-300 hover:border-slate-500'
+                          ? 'bg-amber-500/15 border-amber-400 text-white'
+                          : 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-zinc-600'
                       }`}
                     >
                       <p className="text-xs font-bold">{iss.label}</p>
-                      <p className="text-[11px] text-emerald-400 font-semibold mt-0.5">
+                      <p className="text-[11px] text-amber-300 font-semibold mt-0.5">
                         {iss.priceRange} · {iss.turnaround}
                       </p>
                     </button>
@@ -208,8 +203,8 @@ export const QuickQuoteWizard: React.FC = () => {
                   type="text"
                   value={model}
                   onChange={(e) => setModel(e.target.value)}
-                  placeholder="Modelo exacto (opcional, ej: A54, iPhone 13)"
-                  className="rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  placeholder="Modelo o detalle (ej: A54, Pavilion 15, Win 11)"
+                  className="rounded-xl bg-zinc-900 border border-zinc-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-500"
                 />
                 <input
                   type="text"
@@ -218,8 +213,8 @@ export const QuickQuoteWizard: React.FC = () => {
                     setCustomIssue(e.target.value);
                     if (e.target.value) setIssueLabel('');
                   }}
-                  placeholder="O escribe otra falla aquí..."
-                  className="rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                  placeholder="O describe otra falla o requerimiento..."
+                  className="rounded-xl bg-zinc-900 border border-zinc-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-500"
                 />
               </div>
 
@@ -227,14 +222,14 @@ export const QuickQuoteWizard: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-white px-3 py-2"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-400 hover:text-white px-3 py-2"
                 >
                   <ArrowLeft className="w-4 h-4" /> Atrás
                 </button>
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold px-5 py-3 text-sm transition"
+                  className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold px-5 py-3 text-sm transition"
                 >
                   Ver estimación <ArrowRight className="w-4 h-4" />
                 </button>
@@ -245,19 +240,19 @@ export const QuickQuoteWizard: React.FC = () => {
           {/* Step 3: Estimate & WhatsApp */}
           {step === 3 && (
             <div className="space-y-5">
-              <div className="rounded-2xl bg-gradient-to-br from-emerald-500/15 to-sky-500/15 border border-emerald-500/30 p-5 text-center space-y-2">
-                <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">
+              <div className="rounded-2xl bg-gradient-to-br from-amber-500/15 to-orange-500/10 border border-amber-500/30 p-5 text-center space-y-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
                   Estimación referencial
                 </p>
-                <p className="text-3xl sm:text-4xl font-black text-white">
+                <p className="font-display text-3xl sm:text-4xl font-bold text-white">
                   {selectedIssueObj ? selectedIssueObj.priceRange : 'Diagnóstico gratis'}
                 </p>
-                <p className="text-xs text-slate-300 inline-flex items-center gap-1.5 justify-center">
-                  <Clock className="w-3.5 h-3.5 text-sky-400" />
-                  Tiempo estimado: {selectedIssueObj ? selectedIssueObj.turnaround : 'Según revisión técnica'}
+                <p className="text-xs text-zinc-300 inline-flex items-center gap-1.5 justify-center">
+                  <Clock className="w-3.5 h-3.5 text-amber-400" />
+                  Tiempo estimado: {selectedIssueObj ? selectedIssueObj.turnaround : 'Según revisión'}
                 </p>
-                <p className="text-xs text-slate-400 pt-1">
-                  {DEVICE_LABELS[device]} {brand} {model} · {finalIssue}
+                <p className="text-xs text-zinc-400 pt-1">
+                  {DEVICE_LABELS[device]} · {brand || 'Por confirmar'} {model} · {finalIssue}
                 </p>
               </div>
 
@@ -267,14 +262,14 @@ export const QuickQuoteWizard: React.FC = () => {
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Tu nombre (opcional)"
-                  className="rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="rounded-xl bg-zinc-900 border border-zinc-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
                 <input
                   type="tel"
                   value={clientPhone}
                   onChange={(e) => setClientPhone(e.target.value)}
                   placeholder="Tu WhatsApp (opcional)"
-                  className="rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="rounded-xl bg-zinc-900 border border-zinc-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
@@ -289,7 +284,7 @@ export const QuickQuoteWizard: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => (sent ? reset() : setStep(2))}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-400 hover:text-white px-3 py-2"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-zinc-400 hover:text-white px-3 py-2"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   {sent ? 'Hacer otra cotización' : 'Editar datos'}
@@ -297,15 +292,15 @@ export const QuickQuoteWizard: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleSendWhatsApp}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-6 py-3.5 text-sm shadow-xl shadow-emerald-500/25 transition active:scale-[0.98]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold px-6 py-3.5 text-sm shadow-xl shadow-emerald-500/20 transition active:scale-[0.98]"
                 >
                   <MessageCircle className="w-5 h-5" />
                   Enviar Cotización por WhatsApp
                 </button>
               </div>
 
-              <p className="text-[11px] text-center text-slate-500">
-                * El precio final se confirma al verificar el modelo exacto y estado del equipo.
+              <p className="text-[11px] text-center text-zinc-500">
+                * El precio final se confirma al verificar modelo/repuesto. Todos los trabajos se prueban al 100% contigo al entregar.
               </p>
             </div>
           )}

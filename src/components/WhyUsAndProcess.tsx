@@ -1,5 +1,5 @@
 import React from 'react';
-import { Award, Lock, QrCode, ShieldCheck, Wrench } from 'lucide-react';
+import { Award, CheckCircle2, Lock, QrCode, Wrench } from 'lucide-react';
 
 export const WhyUsAndProcess: React.FC = () => {
   return (
@@ -7,11 +7,11 @@ export const WhyUsAndProcess: React.FC = () => {
       {/* 3-step process */}
       <div>
         <div className="text-center mb-8 space-y-2">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-sky-400">
-            Fácil y sin vueltas
+          <span className="text-xs font-extrabold uppercase tracking-widest text-amber-400">
+            Fácil y directo
           </span>
-          <h2 className="text-2xl sm:text-4xl font-black text-white">
-            Tu equipo reparado en 3 pasos
+          <h2 className="font-display text-2xl sm:text-4xl font-bold text-white">
+            Tu solución en 3 pasos claros
           </h2>
         </div>
 
@@ -20,28 +20,28 @@ export const WhyUsAndProcess: React.FC = () => {
             {
               num: '01',
               title: 'Escríbenos o cotiza arriba',
-              desc: 'Cuéntanos qué marca y falla tiene tu equipo y recibe una estimación clara en minutos.'
+              desc: 'Cuéntanos qué equipo o sistema necesitas atender y te confirmamos el presupuesto antes de trabajar.'
             },
             {
               num: '02',
               title: 'Diagnóstico y seguimiento QR',
-              desc: 'Registramos tu equipo con checklist, te enviamos tu ticket y sigues el avance en línea.'
+              desc: 'Registramos tu equipo con checklist y te damos un código QR para seguir el avance en línea.'
             },
             {
               num: '03',
-              title: 'Entrega probada y con garantía',
-              desc: 'Te avisamos apenas esté listo, lo pruebas frente a nosotros y te lo llevas garantizado.'
+              title: 'Entrega probada contigo',
+              desc: 'Probamos el equipo al 100% frente a ti antes de retirar, para que salgas totalmente conforme.'
             }
           ].map((item) => (
             <div
               key={item.num}
-              className="rounded-3xl bg-[#0F172A] border border-slate-800 p-6 space-y-3"
+              className="rounded-3xl bg-[#111114] border border-zinc-800 p-6 space-y-3"
             >
-              <span className="inline-block font-mono font-black text-3xl text-sky-500/80">
+              <span className="inline-block font-mono font-extrabold text-3xl text-amber-400/90">
                 {item.num}
               </span>
-              <h3 className="font-extrabold text-white text-lg">{item.title}</h3>
-              <p className="text-sm text-slate-400 leading-relaxed">{item.desc}</p>
+              <h3 className="font-display font-bold text-white text-lg">{item.title}</h3>
+              <p className="text-sm text-zinc-400 leading-relaxed">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -51,54 +51,56 @@ export const WhyUsAndProcess: React.FC = () => {
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           {
+            Icon: CheckCircle2,
+            title: 'Prueba Presencial al Retirar',
+            desc: 'Sin letras chicas: verificamos cada función contigo al entregar tu equipo (repuestos sin garantía post-retiro por sellos de importadora).'
+          },
+          {
             Icon: QrCode,
             title: 'Transparencia Total',
-            desc: 'Consulta estado, diagnóstico y saldo exacto con tu código de ticket.'
+            desc: 'Consulta estado, detalle técnico y saldo exacto en cualquier momento con tu código.'
           },
           {
             Icon: Wrench,
-            title: 'Repuestos de Calidad',
-            desc: 'Trabajamos con componentes seleccionados y probados antes de entregar.'
+            title: 'Hardware y Sistemas',
+            desc: 'Atendemos celulares, tablets, laptops/PC y también software, optimización y sistemas.'
           },
           {
             Icon: Lock,
             title: 'Privacidad Garantizada',
-            desc: 'Tus fotos, chats y archivos personales se mantienen totalmente seguros.'
-          },
-          {
-            Icon: ShieldCheck,
-            title: 'Garantía Escrita',
-            desc: 'Respaldo real en cada reparación para que salgas con total tranquilidad.'
+            desc: 'Tus fotos, archivos y cuentas personales se manejan con total cuidado y respeto.'
           }
         ].map(({ Icon, title, desc }) => (
           <div
             key={title}
-            className="rounded-2xl bg-slate-900/60 border border-slate-800 p-5 space-y-2.5"
+            className="rounded-2xl bg-[#111114] border border-zinc-800 p-5 space-y-2.5"
           >
-            <div className="w-10 h-10 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center">
               <Icon className="w-5 h-5" />
             </div>
-            <h3 className="font-extrabold text-white text-sm">{title}</h3>
-            <p className="text-xs text-slate-400 leading-relaxed">{desc}</p>
+            <h3 className="font-display font-bold text-white text-sm">{title}</h3>
+            <p className="text-xs text-zinc-400 leading-relaxed">{desc}</p>
           </div>
         ))}
       </div>
 
-      <div className="rounded-3xl bg-gradient-to-r from-sky-600/20 via-blue-600/20 to-emerald-600/20 border border-sky-500/30 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="rounded-3xl bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-zinc-900 border border-amber-500/30 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-sky-500 text-slate-950 flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-amber-500 text-zinc-950 flex items-center justify-center shrink-0">
             <Award className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="font-black text-white text-lg">¿Necesitas atención urgente hoy?</h3>
-            <p className="text-sm text-slate-300">
-              Escríbenos ahora y te confirmamos disponibilidad y repuesto en minutos.
+            <h3 className="font-display font-bold text-white text-lg">
+              ¿Necesitas reparar tu laptop, celular o instalar tu sistema?
+            </h3>
+            <p className="text-sm text-zinc-300">
+              Escríbenos ahora y te confirmamos disponibilidad, horarios y costo estimado.
             </p>
           </div>
         </div>
         <a
           href="#cotizador"
-          className="shrink-0 rounded-2xl bg-white hover:bg-slate-100 text-slate-950 font-extrabold px-6 py-3 text-sm transition"
+          className="shrink-0 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold px-6 py-3 text-sm transition"
         >
           Cotizar ahora
         </a>

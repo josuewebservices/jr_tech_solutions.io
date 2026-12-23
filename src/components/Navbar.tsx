@@ -13,25 +13,25 @@ export const Navbar: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#0B1120]/85 backdrop-blur-lg border-b border-slate-800/80">
+    <header className="sticky top-0 z-40 bg-[#09090B]/90 backdrop-blur-lg border-b border-zinc-800/80">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <a href="#inicio" className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
-            <Wrench className="w-4 h-4 text-white" />
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/20">
+            <Wrench className="w-4 h-4 text-zinc-950" strokeWidth={2.5} />
           </div>
           <div className="leading-tight">
-            <p className="font-extrabold text-sm sm:text-base text-white tracking-tight">
+            <p className="font-display font-bold text-sm sm:text-base text-white tracking-tight">
               {BUSINESS.name}
             </p>
-            <p className="text-[10px] font-semibold text-sky-400 uppercase tracking-wider">
-              Celulares · Tablets · PC
+            <p className="text-[10px] font-semibold text-amber-400 uppercase tracking-wider">
+              Celulares · Tablets · Laptops · Sistemas
             </p>
           </div>
         </a>
 
-        <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
+        <nav className="hidden md:flex items-center gap-6 text-sm font-semibold text-zinc-300">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="hover:text-white transition">
+            <a key={l.href} href={l.href} className="hover:text-amber-400 transition">
               {l.label}
             </a>
           ))}
@@ -39,10 +39,10 @@ export const Navbar: React.FC = () => {
 
         <div className="hidden md:flex items-center gap-3">
           <a
-            href={waLink('Hola Jr Tech Solutions, quiero consultar sobre una reparación.')}
+            href={waLink('Hola Jr Tech Solutions, quiero consultar horarios o cotizar un servicio.')}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold px-4 py-2 text-xs shadow-lg shadow-emerald-500/20 transition"
+            className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold px-4 py-2 text-xs shadow-lg shadow-emerald-500/20 transition"
           >
             <MessageCircle className="w-4 h-4" />
             {BUSINESS.whatsappDisplay}
@@ -52,7 +52,7 @@ export const Navbar: React.FC = () => {
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="md:hidden p-2 rounded-xl text-slate-200 hover:bg-slate-800"
+          className="md:hidden p-2 rounded-xl text-zinc-200 hover:bg-zinc-800"
           aria-label="Abrir menú"
         >
           {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -60,22 +60,22 @@ export const Navbar: React.FC = () => {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-slate-800 bg-[#0B1120] px-4 py-4 space-y-2">
+        <div className="md:hidden border-t border-zinc-800 bg-[#09090B] px-4 py-4 space-y-2">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="block px-3 py-2.5 rounded-xl text-sm font-semibold text-slate-200 hover:bg-slate-800"
+              className="block px-3 py-2.5 rounded-xl text-sm font-semibold text-zinc-200 hover:bg-zinc-900 hover:text-amber-400"
             >
               {l.label}
             </a>
           ))}
           <a
-            href={waLink('Hola Jr Tech Solutions, quiero cotizar una reparación.')}
+            href={waLink('Hola Jr Tech Solutions, quiero cotizar una reparación o consultar horarios.')}
             target="_blank"
             rel="noreferrer"
-            className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-emerald-500 text-slate-950 font-extrabold py-3 text-sm"
+            className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold py-3 text-sm"
           >
             <MessageCircle className="w-4 h-4" />
             WhatsApp {BUSINESS.whatsappDisplay}
