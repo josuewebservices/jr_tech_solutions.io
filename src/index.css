@@ -3,15 +3,16 @@
 @tailwind utilities;
 
 :root {
-  --bg-canvas: #f6f5f1;
+  --bg-canvas: #f7f8fa;
   --bg-surface: #ffffff;
-  --bg-subtle: #eceae3;
-  --bg-dark: #141619;
-  --bg-dark-elevated: #1c2026;
-  --ink: #121417;
-  --ink-muted: #525866;
-  --accent: #c85a28;
-  --accent-hover: #ae4b1e;
+  --bg-subtle: #edf0f5;
+  --bg-dark: #0f172a;
+  --bg-dark-elevated: #172136;
+  --ink: #0f172a;
+  --ink-muted: #475569;
+  --brand: #1d4ed8;
+  --brand-hover: #1e40af;
+  --brand-soft: #eff6ff;
   --wa: #16a34a;
   --wa-hover: #15803d;
 }
@@ -39,14 +40,14 @@
 }
 
 .surface-grain {
-  background-image: radial-gradient(rgba(18, 20, 23, 0.03) 0.75px, transparent 0.75px);
-  background-size: 14px 14px;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.03) 0.75px, transparent 0.75px);
+  background-size: 16px 16px;
 }
 
 .dark-grain {
   background-color: var(--bg-dark);
-  background-image: radial-gradient(rgba(255, 255, 255, 0.035) 0.75px, transparent 0.75px);
-  background-size: 16px 16px;
+  background-image: radial-gradient(rgba(248, 250, 252, 0.04) 0.75px, transparent 0.75px);
+  background-size: 18px 18px;
 }
 
 .safe-pb {

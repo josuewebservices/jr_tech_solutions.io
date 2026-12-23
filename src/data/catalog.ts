@@ -17,6 +17,19 @@ export function waLink(message: string): string {
   return `https://wa.me/${BUSINESS.whatsappDigits}?text=${encodeURIComponent(message)}`;
 }
 
+/**
+ * Abre WhatsApp de forma segura incluso en navegadores in-app (Facebook, Instagram, TikTok, Safari iOS)
+ * donde window.open(..., '_blank') suele ser bloqueado.
+ */
+export function openWhatsAppSafe(url: string): boolean {
+  const popup = window.open(url, '_blank', 'noopener,noreferrer');
+  if (!popup) {
+    window.location.href = url;
+    return false;
+  }
+  return true;
+}
+
 export interface DaySchedule {
   /** 0 = Domingo, 1 = Lunes, ..., 6 = Sábado */
   dayIndex: number;
@@ -105,7 +118,7 @@ export function getWorkshopOpenStatus(now: Date = new Date()): OpenStatus {
         isOpen: false,
         todayIndex,
         headline: `Cerrado · Abre ${when} ${formatMinutes(nextDay.openMinutes)}`,
-        sublabel: today.openMinutes === null ? 'Martes cerrado' : `Horario de hoy finalizado`
+        sublabel: today.openMinutes === null ? 'Martes cerrado' : 'Horario de hoy finalizado'
       };
     }
   }
@@ -136,41 +149,41 @@ export interface IssueOption {
   id: string;
   label: string;
   turnaround: string;
-  /** Precio calibrado al mercado de El Alto / La Paz: mano de obra con piso claro, repuestos según modelo */
-  priceHint: string;
+  /** Enfoque orientado a calidad y valor (sin precios ancla que frenen la consulta) */
+  tag: string;
 }
 
 export const ISSUES_BY_DEVICE: Record<DeviceType, IssueOption[]> = {
   phone: [
-    { id: 'screen', label: 'Cambio de pantalla / display', turnaround: '2–4 h', priceHint: 'Según modelo' },
-    { id: 'battery', label: 'Batería descargada o hinchada', turnaround: '1–2 h', priceHint: 'Según modelo' },
-    { id: 'charging', label: 'No carga / Pin de carga', turnaround: '1–3 h', priceHint: 'Desde Bs 50' },
-    { id: 'water', label: 'Equipo mojado / No enciende', turnaround: '24–48 h', priceHint: 'Diagnóstico previo' },
-    { id: 'software', label: 'Software / Flasheo / Muy lento', turnaround: '1–2 h', priceHint: 'Desde Bs 40' },
-    { id: 'camera', label: 'Cámara, audio o micrófono', turnaround: '2–4 h', priceHint: 'Según modelo' }
+    { id: 'screen', label: 'Cambio de pantalla / display', turnaround: '2–4 h', tag: 'OLED / Incell' },
+    { id: 'battery', label: 'Batería descargada o hinchada', turnaround: '1–2 h', tag: 'Alta calidad' },
+    { id: 'charging', label: 'No carga / Pin de carga', turnaround: '1–3 h', tag: 'Mismo día' },
+    { id: 'water', label: 'Equipo mojado / No enciende', turnaround: '24–48 h', tag: 'Revisión técnica' },
+    { id: 'software', label: 'Software / Flasheo / Muy lento', turnaround: '1–2 h', tag: 'Con orientación' },
+    { id: 'camera', label: 'Cámara, audio o micrófono', turnaround: '2–4 h', tag: 'Prueba en vivo' }
   ],
   computer: [
-    { id: 'maintenance', label: 'Limpieza + pasta térmica', turnaround: '2–3 h', priceHint: 'Desde Bs 60' },
-    { id: 'ssd', label: 'Upgrade a SSD + migración', turnaround: '2–4 h', priceHint: 'Desde Bs 50 + disco' },
-    { id: 'ram', label: 'Ampliación de memoria RAM', turnaround: '1 h', priceHint: 'Desde Bs 40 + RAM' },
-    { id: 'screen', label: 'Pantalla, teclado o bisagras', turnaround: '24 h', priceHint: 'Según modelo' },
-    { id: 'battery', label: 'Batería o jack de carga', turnaround: '2–24 h', priceHint: 'Según modelo' },
-    { id: 'board', label: 'No enciende / Revisión placa', turnaround: '24–72 h', priceHint: 'Diagnóstico previo' }
+    { id: 'maintenance', label: 'Limpieza + pasta térmica', turnaround: '2–3 h', tag: 'Alto rendimiento' },
+    { id: 'ssd', label: 'Upgrade a SSD + migración', turnaround: '2–4 h', tag: 'Más velocidad' },
+    { id: 'ram', label: 'Ampliación de memoria RAM', turnaround: '1 h', tag: 'Asesoría incluida' },
+    { id: 'screen', label: 'Pantalla, teclado o bisagras', turnaround: '24 h', tag: 'Repuesto calidad' },
+    { id: 'battery', label: 'Batería o jack de carga', turnaround: '2–24 h', tag: 'Según modelo' },
+    { id: 'board', label: 'No enciende / Revisión placa', turnaround: '24–72 h', tag: 'Diagnóstico real' }
   ],
   tablet: [
-    { id: 'touch', label: 'Glass táctil o display roto', turnaround: '24 h', priceHint: 'Según modelo' },
-    { id: 'battery', label: 'Cambio de batería', turnaround: '2–4 h', priceHint: 'Según modelo' },
-    { id: 'charging', label: 'Puerto de carga dañado', turnaround: '2–4 h', priceHint: 'Desde Bs 60' },
-    { id: 'software', label: 'Restauración / Muy lenta', turnaround: '1–2 h', priceHint: 'Desde Bs 40' },
-    { id: 'power', label: 'No enciende / Botones', turnaround: '24–48 h', priceHint: 'Diagnóstico previo' }
+    { id: 'touch', label: 'Glass táctil o display roto', turnaround: '24 h', tag: 'Sellado limpio' },
+    { id: 'battery', label: 'Cambio de batería', turnaround: '2–4 h', tag: 'Alta calidad' },
+    { id: 'charging', label: 'Puerto de carga dañado', turnaround: '2–4 h', tag: 'Reforzado' },
+    { id: 'software', label: 'Restauración / Muy lenta', turnaround: '1–2 h', tag: 'Mismo día' },
+    { id: 'power', label: 'No enciende / Botones', turnaround: '24–48 h', tag: 'Revisión técnica' }
   ],
   software: [
-    { id: 'windows', label: 'Formateo + Windows 10/11 y apps', turnaround: '2–4 h', priceHint: 'Desde Bs 50' },
-    { id: 'virus', label: 'Eliminación de virus y optimización', turnaround: '1–2 h', priceHint: 'Desde Bs 40' },
-    { id: 'backup', label: 'Respaldo y recuperación de datos', turnaround: '2–24 h', priceHint: 'Desde Bs 40' },
-    { id: 'pro_apps', label: 'Programas técnicos / diseño / Office', turnaround: '1–2 h', priceHint: 'Desde Bs 40' },
-    { id: 'mobile_sw', label: 'Software de celular / restauración', turnaround: '1–3 h', priceHint: 'Desde Bs 40' },
-    { id: 'custom_sys', label: 'Sistema web / solución a medida', turnaround: 'Según alcance', priceHint: 'A cotizar' }
+    { id: 'windows', label: 'Formateo + Windows 10/11 y apps', turnaround: '2–4 h', tag: 'Lista para usar' },
+    { id: 'virus', label: 'Eliminación de virus y optimización', turnaround: '1–2 h', tag: 'Sin perder datos' },
+    { id: 'backup', label: 'Respaldo y recuperación de datos', turnaround: '2–24 h', tag: 'Cuidado total' },
+    { id: 'pro_apps', label: 'Programas técnicos / diseño / Office', turnaround: '1–2 h', tag: 'Configurado' },
+    { id: 'mobile_sw', label: 'Software de celular / restauración', turnaround: '1–3 h', tag: 'Con orientación' },
+    { id: 'custom_sys', label: 'Sistema web / solución a medida', turnaround: 'A coordinar', tag: 'Asesoría directa' }
   ]
 };
 
@@ -179,7 +192,7 @@ export interface ServiceItem {
   issueMatch: string;
   desc: string;
   time: string;
-  price: string;
+  qualityNote: string;
 }
 
 export interface ServiceCategoryMeta {
@@ -198,37 +211,37 @@ export const SERVICE_CATEGORIES: ServiceCategoryMeta[] = [
     label: 'Celulares',
     image: mobileServiceImg,
     imageAlt: 'Técnico alineando con precisión la pantalla de un smartphone en mesa antiestática',
-    captionTitle: 'Repuestos al precio real del día',
+    captionTitle: 'Repuestos de alta calidad y explicación real',
     captionDesc:
-      'Pantallas OLED e Incell seleccionadas, baterías y microsoldadura. Probamos táctil, brillo, cámaras y carga contigo antes de entregar.',
+      'Te explicamos qué calidades existen para tu modelo (OLED, Incell, original o certificada) para que elijas con claridad. Probamos todo contigo al entregar.',
     items: [
       {
         title: 'Cambio de pantallas y módulos',
         issueMatch: 'Cambio de pantalla / display',
-        desc: 'Calidades OLED e Incell. Sellado limpio y verificación de color y táctil en vivo.',
+        desc: 'Trabajamos con pantallas seleccionadas de alta calidad. Sellado limpio y prueba de brillo, color y táctil en vivo.',
         time: '2–4 h',
-        price: 'Según modelo'
+        qualityNote: 'Calidad verificada'
       },
       {
         title: 'Pines y flex de carga',
         issueMatch: 'No carga / Pin de carga',
-        desc: 'Adiós a cables flojos o carga intermitente en puertos Tipo-C, Lightning y Micro USB.',
+        desc: 'Solución definitiva a cables flojos o carga intermitente en puertos Tipo-C, Lightning y Micro USB.',
         time: '1–3 h',
-        price: 'Desde Bs 50'
+        qualityNote: 'Mismo día'
       },
       {
         title: 'Baterías, cámaras y audio',
         issueMatch: 'Batería descargada o hinchada',
-        desc: 'Reemplazo seguro de baterías infladas, parlantes bajos, micrófonos y módulos de cámara.',
+        desc: 'Cambio seguro de baterías agotadas o hinchadas, parlantes, micrófonos y cámaras, con orientación para cuidar su vida útil.',
         time: '1–3 h',
-        price: 'Según modelo'
+        qualityNote: 'Repuesto calidad'
       },
       {
         title: 'Daño por agua y microelectrónica',
         issueMatch: 'Equipo mojado / No enciende',
-        desc: 'Limpieza ultrasónica y diagnóstico en placa madre para recuperar equipos apagados.',
+        desc: 'Limpieza ultrasónica y diagnóstico en placa madre para rescatar equipos apagados o mojados.',
         time: '24–48 h',
-        price: 'Diagnóstico previo'
+        qualityNote: 'Diagnóstico honesto'
       }
     ]
   },
@@ -237,37 +250,37 @@ export const SERVICE_CATEGORIES: ServiceCategoryMeta[] = [
     label: 'Laptops & PC',
     image: laptopServiceImg,
     imageAlt: 'Interior de laptop moderna con mantenimiento térmico e instalación de SSD NVMe',
-    captionTitle: 'Devuelve la velocidad sin comprar equipo nuevo',
+    captionTitle: 'Mejor rendimiento y orientación honesta',
     captionDesc:
-      'Mantenimiento térmico profesional, upgrades de SSD NVMe y RAM, pantallas y reparación de bisagras para HP, Lenovo, Dell, Asus, Acer y MacBook.',
+      'Evaluamos si conviene repotenciar tu laptop con SSD/RAM o hacer mantenimiento térmico, explicándote qué mejora notarás antes de invertir.',
     items: [
       {
         title: 'Mantenimiento térmico profundo',
         issueMatch: 'Limpieza + pasta térmica',
-        desc: 'Limpieza de ventiladores, disipadores y pasta térmica de alto rendimiento contra el calor.',
+        desc: 'Limpieza interna completa de ventiladores y pasta térmica de alta conductividad para bajar temperaturas y ruido.',
         time: '2–3 h',
-        price: 'Desde Bs 60'
+        qualityNote: 'Insumos pro'
       },
       {
         title: 'Aceleración con SSD NVMe y RAM',
         issueMatch: 'Upgrade a SSD + migración',
-        desc: 'Instalación de disco sólido + migración de tu sistema y archivos para encender en segundos.',
+        desc: 'Te asesoramos qué disco y memoria soporta tu placa para que encienda en segundos sin comprar equipo nuevo.',
         time: '2–4 h',
-        price: 'Desde Bs 50 + pieza'
+        qualityNote: 'Asesoría incluida'
       },
       {
         title: 'Pantallas, teclados y bisagras',
         issueMatch: 'Pantalla, teclado o bisagras',
-        desc: 'Reemplazo limpio y reconstrucción estructural de carcasas o bisagras rotas.',
+        desc: 'Reemplazo estético y funcional con repuestos de calidad para HP, Lenovo, Dell, Asus, Acer y MacBook.',
         time: '24 h',
-        price: 'Según modelo'
+        qualityNote: 'Calidad verificada'
       },
       {
         title: 'Revisión de placa y carga',
         issueMatch: 'No enciende / Revisión placa',
-        desc: 'Diagnóstico de laptops que no encienden, jacks de carga flojos y baterías agotadas.',
+        desc: 'Diagnóstico claro en laptops que no encienden, conectores de carga dañados o baterías agotadas.',
         time: '24–72 h',
-        price: 'Diagnóstico previo'
+        qualityNote: 'Diagnóstico honesto'
       }
     ]
   },
@@ -276,37 +289,37 @@ export const SERVICE_CATEGORIES: ServiceCategoryMeta[] = [
     label: 'Tablets / iPad',
     image: mobileServiceImg,
     imageAlt: 'Reparación de pantalla y conectores en dispositivos móviles y tablets',
-    captionTitle: 'Cuidado preciso para estudio y trabajo',
+    captionTitle: 'Precisión para tablets de estudio y trabajo',
     captionDesc:
-      'Atendemos iPad, Samsung Galaxy Tab, Lenovo y Xiaomi Pad con sellado prolijo y control de carga.',
+      'Atendemos iPad, Samsung Galaxy Tab, Lenovo y Xiaomi Pad con repuestos confiables, sellado limpio y prueba completa frente a ti.',
     items: [
       {
         title: 'Glass táctil y display',
         issueMatch: 'Glass táctil o display roto',
-        desc: 'Cambio de vidrio táctil o módulo completo para iPad y tablets Android.',
+        desc: 'Cambio preciso de vidrio táctil o pantalla completa manteniendo respuesta fluida al lápiz y al tacto.',
         time: '24 h',
-        price: 'Según modelo'
+        qualityNote: 'Calidad verificada'
       },
       {
         title: 'Puerto de carga reforzado',
         issueMatch: 'Puerto de carga dañado',
-        desc: 'Soldadura firme en puertos Tipo-C y Micro USB para evitar falsos contactos.',
+        desc: 'Reparación firme de puertos Tipo-C y Micro USB para evitar falsos contactos y cortes de carga.',
         time: '2–4 h',
-        price: 'Desde Bs 60'
+        qualityNote: 'Soldadura firme'
       },
       {
         title: 'Cambio de batería',
         issueMatch: 'Cambio de batería',
-        desc: 'Recupera autonomía real en tablets que se apagan rápido o no retienen carga.',
+        desc: 'Devuelve la autonomía a tablets de estudio, dibujo o trabajo que ya no aguantan la jornada.',
         time: '2–4 h',
-        price: 'Según modelo'
+        qualityNote: 'Alta calidad'
       },
       {
         title: 'Restauración y botones',
         issueMatch: 'Restauración / Muy lenta',
-        desc: 'Reparación de botones de encendido/volumen y puesta a punto de sistema.',
+        desc: 'Reparación de botones físicos, limpieza de sistema y guía práctica para mantenerla ágil.',
         time: '1–2 h',
-        price: 'Desde Bs 40'
+        qualityNote: 'Con orientación'
       }
     ]
   },
@@ -315,37 +328,37 @@ export const SERVICE_CATEGORIES: ServiceCategoryMeta[] = [
     label: 'Sistemas',
     image: laptopServiceImg,
     imageAlt: 'Optimización de hardware y software en laptop técnica',
-    captionTitle: 'Software limpio, rápido y sin pérdida de datos',
+    captionTitle: 'Software limpio, seguro y explicado sin rodeos',
     captionDesc:
-      'Instalaciones limpias de Windows/macOS, eliminación de malware, respaldo de documentos y soluciones web a medida.',
+      'No solo instalamos programas: te orientamos sobre el estado de tu disco, seguridad y buenas prácticas para que tu equipo no vuelva a fallar.',
     items: [
       {
         title: 'Formateo + Windows 10/11 y drivers',
         issueMatch: 'Formateo + Windows 10/11 y apps',
-        desc: 'Instalación limpia, controladores oficiales, Office y utilidades esenciales listas para trabajar.',
+        desc: 'Instalación limpia, controladores oficiales, Office y programas esenciales listos para trabajar desde el primer minuto.',
         time: '2–4 h',
-        price: 'Desde Bs 50'
+        qualityNote: 'Listo para usar'
       },
       {
         title: 'Eliminación de virus y optimización',
         issueMatch: 'Eliminación de virus y optimización',
-        desc: 'Limpieza profunda de malware, procesos lentos y arranque optimizado sin borrar tus fotos.',
+        desc: 'Limpieza profunda de malware y procesos pesados que frenan tu PC, cuidando tus archivos personales.',
         time: '1–2 h',
-        price: 'Desde Bs 40'
+        qualityNote: 'Sin perder datos'
       },
       {
         title: 'Respaldo y recuperación de datos',
         issueMatch: 'Respaldo y recuperación de datos',
-        desc: 'Copia segura de documentos, fotos y proyectos antes de formatear o cambiar de disco.',
+        desc: 'Migración segura de fotos, trabajos y documentos antes de formatear o cambiar de disco duro.',
         time: '2–24 h',
-        price: 'Desde Bs 40'
+        qualityNote: 'Privacidad total'
       },
       {
         title: 'Software móvil y sistemas web',
         issueMatch: 'Sistema web / solución a medida',
-        desc: 'Restauración/flasheo de celulares, programas técnicos y desarrollo de sistemas a medida.',
+        desc: 'Restauración de celulares, instalación de software técnico/diseño y desarrollo de sistemas web a medida.',
         time: 'A coordinar',
-        price: 'Desde Bs 40'
+        qualityNote: 'Asesoría directa'
       }
     ]
   }
@@ -366,23 +379,23 @@ export const COMPATIBLE_BRANDS = [
 
 export const FAQS = [
   {
-    q: '¿Por qué unos servicios muestran precio "Desde Bs" y otros dicen "Según modelo"?',
-    a: 'Los trabajos de mano de obra y software (formateo desde Bs 50, optimización desde Bs 40, mantenimiento térmico desde Bs 60) tienen tarifas estables. En pantallas, baterías o placas, el costo varía según tu modelo exacto y el precio del día en importadora; por eso te confirmamos el monto exacto por WhatsApp antes de tocar tu equipo.'
+    q: '¿Qué calidad de repuestos utilizan?',
+    a: 'Trabajamos únicamente con repuestos seleccionados de alta calidad. Antes de instalar nada, te explicamos qué opciones existen para tu modelo exacto y te recomendamos la que mejor balance ofrece entre durabilidad y presupuesto.'
   },
   {
-    q: '¿Cómo funciona la prueba al entregar y la política de repuestos?',
-    a: 'Al instalar un repuesto de importadora se retiran sus sellos de fábrica, por lo que no aplica garantía posterior al retiro. Para tu tranquilidad, probamos cada función contigo en persona al entregar (pantalla, táctil, brillo, carga, audio, cámaras y sensores) hasta que salgas 100% conforme.'
+    q: '¿Me orientan si no sé exactamente qué falla tiene mi equipo?',
+    a: 'Sí. Muchas personas solo notan que su equipo calienta, está lento o dejó de cargar. Lo revisamos contigo, te explicamos en lenguaje sencillo qué ocurrió y te decimos con honestidad si conviene repararlo o repotenciarlo antes de gastar.'
   },
   {
-    q: '¿Dónde atienden en El Alto y cómo entrego mi equipo?',
-    a: 'Atendemos en El Alto, La Paz. Escríbenos por WhatsApp dentro de nuestros horarios de atención para enviarte la ubicación exacta y coordinar recepción rápida sin esperas.'
+    q: '¿Cómo funciona la cotización y la entrega en El Alto?',
+    a: 'Nos escribes tu modelo por WhatsApp y te confirmamos el presupuesto exacto y tiempo estimado antes de empezar. Al retirar, probamos cada función contigo al 100% para que te vayas totalmente conforme.'
   },
   {
-    q: '¿Se borran mis fotos o archivos al reparar?',
-    a: 'No. En reparaciones de hardware (pantallas, baterías, pines, limpieza térmica) no tocamos tu información. Si el trabajo requiere formatear o cambiar disco, te avisamos antes para respaldar tus datos.'
+    q: '¿Se borran mis fotos o documentos al reparar?',
+    a: 'No. En reparaciones físicas (pantallas, baterías, pines de carga, limpieza térmica) no tocamos tus datos. Si se requiere formateo o cambio de disco, te avisamos antes para hacer un respaldo seguro.'
   },
   {
-    q: '¿Cómo rastreo mi equipo mientras está en taller?',
-    a: 'Al dejar tu equipo recibes un ticket con tu código único (ej. JRT-1001) y un código QR. Solo toca "Rastrear orden" arriba o escanea el QR para consultar el avance y saldo.'
+    q: '¿Cómo puedo ver el avance mientras mi equipo está en taller?',
+    a: 'Al ingresar tu equipo te entregamos un ticket con un código único (ej. JRT-1001) y un código QR. Solo toca "Rastrear orden" en la parte superior o escanea el QR para consultar el estado.'
   }
 ];

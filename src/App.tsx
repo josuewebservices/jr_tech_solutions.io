@@ -34,7 +34,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F6F5F1] text-[#121417]">
+    <div className="min-h-screen bg-[#F7F8FA] text-[#0F172A]">
       <Navbar onOpenTracker={() => setTrackerOpen(true)} />
       <main>
         <HeroQuote preset={quotePreset} onOpenTracker={() => setTrackerOpen(true)} />

@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Tickets públicos: permitir solo lectura puntual por código exacto (NUNCA list/consulta masiva).
+    // Recomendación: usar códigos con sufijo aleatorio en tu SaaS (ej. JRT-1042-K7) para evitar enumeración.
+    match /public_tickets/{ticketCode} {
+      allow get: if ticketCode.matches('^[A-Z0-9-]{3,24}$');
+      allow list, write: if false;
+    }
+
+    // Cotizaciones públicas (leads): solo creación validada, nunca lectura ni modificación pública.
+    match /public_leads/{leadId} {
+      allow create: if request.resource.data.keys().hasOnly([
+          'deviceType', 'brand', 'model', 'issue', 'source', 'status', 'createdAt'
+        ])
+        && request.resource.data.deviceType in ['phone', 'computer', 'tablet', 'software']
+        && request.resource.data.brand is string && request.resource.data.brand.size() <= 60
+        && request.resource.data.model is string && request.resource.data.model.size() <= 80
+        && request.resource.data.issue is string && request.resource.data.issue.size() >= 2 && request.resource.data.issue.size() <= 300
+        && request.resource.data.status == 'new'
+        && request.resource.data.source == 'web';
+      allow read, update, delete: if false;
+    }
+  }
+}

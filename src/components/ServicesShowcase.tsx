@@ -16,23 +16,22 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({
   const category = SERVICE_CATEGORIES.find((c) => c.id === activeTab) ?? SERVICE_CATEGORIES[0];
 
   return (
-    <section id="servicios" className="py-14 sm:py-20 border-t border-stone-200/80 bg-white">
+    <section id="servicios" className="py-14 sm:py-20 border-t border-slate-200/80 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
           <div className="space-y-2 max-w-xl">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#C85A28]">
-              Servicios y tarifas base
+            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-[#1D4ED8]">
+              Servicios especializados
             </p>
-            <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#121417]">
+            <h2 className="font-display text-2xl sm:text-4xl font-bold text-[#0F172A]">
               Qué reparamos y cuánto tarda
             </h2>
           </div>
 
-          {/* Responsive 2x2 grid on mobile (zero overflow/clipping), inline bar on sm+ */}
           <div
             role="tablist"
             aria-label="Categorías de servicio"
-            className="grid grid-cols-2 sm:inline-flex rounded-2xl bg-[#F6F5F1] border border-stone-200 p-1 gap-1"
+            className="grid grid-cols-2 sm:inline-flex rounded-2xl bg-[#F7F8FA] border border-slate-200 p-1 gap-1"
           >
             {SERVICE_CATEGORIES.map((cat) => {
               const selected = cat.id === activeTab;
@@ -45,8 +44,8 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({
                   onClick={() => onTabChange(cat.id)}
                   className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-colors ${
                     selected
-                      ? 'bg-[#141619] text-white shadow-sm'
-                      : 'text-[#525866] hover:text-[#121417]'
+                      ? 'bg-[#0F172A] text-white shadow-sm'
+                      : 'text-[#475569] hover:text-[#0F172A]'
                   }`}
                 >
                   {cat.label}
@@ -57,9 +56,8 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({
         </div>
 
         <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-          {/* Editorial photo + context */}
           <div className="lg:col-span-5 min-w-0 space-y-4">
-            <div className="overflow-hidden rounded-2xl border border-stone-200 bg-[#F6F5F1]">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-[#F7F8FA]">
               <img
                 src={category.image}
                 alt={category.imageAlt}
@@ -70,33 +68,32 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({
               />
             </div>
             <div className="space-y-1.5">
-              <h3 className="font-display font-bold text-lg text-[#121417]">
+              <h3 className="font-display font-bold text-lg text-[#0F172A]">
                 {category.captionTitle}
               </h3>
-              <p className="text-sm text-[#525866] leading-relaxed">{category.captionDesc}</p>
+              <p className="text-sm text-[#475569] leading-relaxed">{category.captionDesc}</p>
             </div>
           </div>
 
-          {/* Clean scannable service ledger (no monotonous heavy cards or repeated green CTAs) */}
-          <div className="lg:col-span-7 min-w-0 divide-y divide-stone-200 border-y border-stone-200">
+          <div className="lg:col-span-7 min-w-0 divide-y divide-slate-200 border-y border-slate-200">
             {category.items.map((item) => (
               <div
                 key={item.title}
                 className="py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
               >
                 <div className="space-y-1 min-w-0">
-                  <h3 className="font-display font-bold text-base sm:text-lg text-[#121417]">
+                  <h3 className="font-display font-bold text-base sm:text-lg text-[#0F172A]">
                     {item.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#525866] leading-relaxed max-w-lg">
+                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed max-w-lg">
                     {item.desc}
                   </p>
                 </div>
 
                 <div className="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0 pt-1 sm:pt-0">
                   <div className="flex sm:flex-col items-center sm:items-end gap-3 sm:gap-0.5 font-mono">
-                    <span className="text-sm font-bold text-[#121417]">{item.price}</span>
-                    <span className="text-[11px] text-[#525866] inline-flex items-center gap-1">
+                    <span className="text-xs font-bold text-[#0F172A]">{item.qualityNote}</span>
+                    <span className="text-[11px] text-[#475569] inline-flex items-center gap-1">
                       <Clock className="w-3 h-3" />
                       {item.time}
                     </span>
@@ -104,7 +101,7 @@ export const ServicesShowcase: React.FC<ServicesShowcaseProps> = ({
                   <button
                     type="button"
                     onClick={() => onQuoteService(category.id, item.issueMatch)}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#C85A28] hover:text-[#121417] transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#1D4ED8] hover:text-[#0F172A] transition-colors"
                   >
                     Cotizar
                     <ArrowUpRight className="w-3.5 h-3.5" />
