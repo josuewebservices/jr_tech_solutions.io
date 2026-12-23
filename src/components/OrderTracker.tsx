@@ -10,7 +10,7 @@ import {
   Terminal
 } from 'lucide-react';
 import { BUSINESS, waLink, type DeviceType } from '../data/catalog';
-import { fetchPublicTicket, isFirebaseConfigured, type PublicTicket } from '../lib/firebase';
+import { fetchPublicTicket, type PublicTicket } from '../lib/firebase';
 
 const STATUS_STEPS: Array<{ key: PublicTicket['status']; label: string }> = [
   { key: 'received', label: 'Recibido' },
@@ -53,22 +53,23 @@ export const OrderTracker: React.FC = () => {
   const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
   const [ticket, setTicket] = useState<PublicTicket | null>(null);
-  const [notFound, setNotFound] = useState(false);
-  const [isDemoFallback, setIsDemoFallback] = useState(false);
+  const [lookupState, setLookupState] = useState<'idle' | 'found' | 'not_found' | 'whatsapp_fallback'>('idle');
 
   const runSearch = async (targetCode: string) => {
     const clean = targetCode.trim().toUpperCase();
     if (!clean) return;
     setLoading(true);
-    setNotFound(false);
+    setTicket(null);
     try {
       const res = await fetchPublicTicket(clean);
-      setTicket(res.ticket);
-      setIsDemoFallback(res.isDemoFallback);
-      setNotFound(!res.ticket);
+      if (res.status === 'found') {
+        setTicket(res.ticket);
+        setLookupState('found');
+      } else {
+        setLookupState(res.status);
+      }
     } catch {
-      setNotFound(true);
-      setTicket(null);
+      setLookupState('whatsapp_fallback');
     } finally {
       setLoading(false);
     }
@@ -104,61 +105,58 @@ export const OrderTracker: React.FC = () => {
             Rastrea tu equipo en línea
           </h2>
           <p className="text-sm text-zinc-400">
-            Ingresa el código de tu ticket o escanea el QR que te entregamos al recibirlo.
+            Ingresa el código de tu ticket (ej: <span className="font-mono text-zinc-200">JRT-1001</span>) o escanea el QR que te entregamos al dejar tu equipo.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5 mb-4">
+        <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2.5 mb-5">
           <div className="relative flex-1">
             <Search className="w-5 h-5 text-zinc-500 absolute left-4 top-3.5" />
             <input
               type="text"
               value={code}
-              onChange={(e) => setCode(e.target.value.toUpperCase())}
-              placeholder="Ej: JRT-1001"
+              onChange={(e) => {
+                setCode(e.target.value.toUpperCase());
+                if (lookupState !== 'idle') setLookupState('idle');
+              }}
+              placeholder="Ingresa tu código de orden (ej: JRT-1001)"
               className="w-full rounded-2xl bg-[#121215] border border-zinc-800 pl-12 pr-4 py-3.5 text-sm font-mono font-bold text-white uppercase placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
           <button
             type="submit"
-            disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold px-6 py-3.5 text-sm transition disabled:opacity-50"
+            disabled={loading || !code.trim()}
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold px-6 py-3.5 text-sm transition disabled:opacity-40"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Consultar'}
           </button>
         </form>
 
-        {!isFirebaseConfigured && (
-          <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-zinc-400 mb-6">
-            <span>Prueba con códigos demo:</span>
-            {['JRT-1001', 'JRT-1002', 'JRT-1003', 'JRT-1004'].map((sample) => (
-              <button
-                key={sample}
-                type="button"
-                onClick={() => {
-                  setCode(sample);
-                  runSearch(sample);
-                }}
-                className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 font-mono font-bold text-zinc-200 transition"
-              >
-                {sample}
-              </button>
-            ))}
+        {(lookupState === 'not_found' || lookupState === 'whatsapp_fallback') && (
+          <div className="rounded-3xl bg-[#121215] border border-zinc-800 p-6 text-center space-y-3">
+            <p className="font-bold text-white text-sm">
+              {lookupState === 'not_found'
+                ? `No encontramos la orden ${code} en el rastreador en línea.`
+                : `Consulta el estado de tu orden ${code} directamente por WhatsApp.`}
+            </p>
+            <p className="text-xs text-zinc-400 max-w-md mx-auto">
+              {lookupState === 'not_found'
+                ? 'Verifica que el código esté bien escrito o pregúntanos directo y te pasamos el avance al instante.'
+                : 'Toca el botón abajo y te responderemos enseguida el estado actual de tu equipo.'}
+            </p>
+            <a
+              href={waLink(`Hola ${BUSINESS.name}, quiero consultar el estado de mi orden *${code}*.`)}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold px-5 py-3 text-xs transition"
+            >
+              <MessageCircle className="w-4 h-4" />
+              Consultar código {code} por WhatsApp
+            </a>
           </div>
         )}
 
-        {notFound && (
-          <div className="rounded-2xl bg-rose-500/10 border border-rose-500/30 p-5 text-center space-y-2">
-            <p className="font-bold text-rose-300 text-sm">
-              No encontramos una orden con el código <span className="font-mono">{code}</span>.
-            </p>
-            <p className="text-xs text-zinc-400">
-              Verifica que esté bien escrito o consúltanos directamente por WhatsApp.
-            </p>
-          </div>
-        )}
-
-        {ticket && (
+        {lookupState === 'found' && ticket && (
           <div className="rounded-3xl bg-[#121215] border border-zinc-800 p-5 sm:p-7 shadow-2xl space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800 pb-4">
               <div>
@@ -167,11 +165,6 @@ export const OrderTracker: React.FC = () => {
                   <span className="font-mono font-extrabold text-white text-lg">
                     {ticket.code}
                   </span>
-                  {isDemoFallback && (
-                    <span className="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-bold">
-                      Demo
-                    </span>
-                  )}
                 </div>
                 <p className="font-display font-bold text-zinc-200 text-base mt-0.5">
                   {ticket.brand} {ticket.model}

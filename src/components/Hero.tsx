@@ -1,5 +1,6 @@
 import React from 'react';
 import {
+  ArrowUpRight,
   CheckCircle2,
   Cpu,
   Laptop,
@@ -9,12 +10,47 @@ import {
   Tablet,
   Terminal
 } from 'lucide-react';
-import { BUSINESS, waLink } from '../data/catalog';
+import { BUSINESS, waLink, type DeviceType } from '../data/catalog';
 
-export const Hero: React.FC = () => {
+interface HeroProps {
+  onSelectCategory: (type: DeviceType) => void;
+}
+
+const QUICK_AREAS: Array<{
+  id: DeviceType;
+  title: string;
+  desc: string;
+  Icon: React.FC<{ className?: string }>;
+}> = [
+  {
+    id: 'phone',
+    title: 'Celulares',
+    desc: 'Pantallas, baterías, pines de carga y placa',
+    Icon: Smartphone
+  },
+  {
+    id: 'computer',
+    title: 'Laptops & PC',
+    desc: 'SSD, RAM, limpieza térmica, pantallas y teclados',
+    Icon: Laptop
+  },
+  {
+    id: 'tablet',
+    title: 'Tablets / iPad',
+    desc: 'Glass táctil, baterías, puertos y botones',
+    Icon: Tablet
+  },
+  {
+    id: 'software',
+    title: 'Sistemas y Software',
+    desc: 'Windows, macOS, virus, respaldos y sistemas',
+    Icon: Terminal
+  }
+];
+
+export const Hero: React.FC<HeroProps> = ({ onSelectCategory }) => {
   return (
     <section id="inicio" className="relative overflow-hidden bg-tech-grid pt-12 pb-16 sm:pt-20 sm:pb-24">
-      {/* Single subtle emerald ambient glow */}
       <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[680px] h-[420px] rounded-full bg-emerald-500/10 blur-3xl" />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-center relative z-10">
@@ -39,8 +75,8 @@ export const Hero: React.FC = () => {
           <p className="text-zinc-400 text-base sm:text-lg leading-relaxed max-w-2xl">
             En <strong className="text-white">{BUSINESS.name}</strong> combinamos reparación física
             de precisión y soporte de <strong className="text-zinc-200">sistemas / software</strong>.
-            Te damos precio claro antes de trabajar, probamos todo contigo al entregar y sigues tu
-            orden en línea por código QR.
+            Te confirmamos el precio real antes de empezar, probamos todo contigo al entregar y
+            puedes consultar tu orden por código.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 pt-1">
@@ -75,62 +111,37 @@ export const Hero: React.FC = () => {
           </div>
         </div>
 
-        {/* Right visual card */}
+        {/* Right interactive selector card */}
         <div className="lg:col-span-5">
-          <div className="rounded-3xl bg-[#121215] border border-zinc-800 p-5 sm:p-6 shadow-2xl shadow-black/60 space-y-4">
-            <div className="flex items-center justify-between border-b border-zinc-800/80 pb-3">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-                  Seguimiento en vivo
-                </p>
-                <p className="font-mono font-extrabold text-white text-lg">ORDEN JRT-1001</p>
-              </div>
-              <span className="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
-                Listo para retiro
-              </span>
+          <div className="rounded-3xl bg-[#121215] border border-zinc-800 p-5 sm:p-6 shadow-2xl shadow-black/60 space-y-3">
+            <div className="pb-2 border-b border-zinc-800/80">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                Cotización rápida
+              </p>
+              <h2 className="font-display font-bold text-white text-lg">
+                ¿Qué necesitas reparar o instalar hoy?
+              </h2>
             </div>
 
-            <div className="space-y-3 text-sm">
-              <div className="flex items-center justify-between text-zinc-400">
-                <span>Equipo</span>
-                <span className="font-bold text-white">Samsung Galaxy A54</span>
-              </div>
-              <div className="flex items-center justify-between text-zinc-400">
-                <span>Trabajo</span>
-                <span className="font-bold text-white">Pantalla OLED instalada</span>
-              </div>
-              <div className="flex items-center justify-between text-zinc-400">
-                <span>Entrega</span>
-                <span className="font-bold text-emerald-400">100% probado presencial</span>
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <div className="flex justify-between text-[10px] font-bold text-zinc-500 mb-1.5">
-                <span>Recibido</span>
-                <span>Diagnóstico</span>
-                <span>En proceso</span>
-                <span className="text-emerald-400">¡Listo!</span>
-              </div>
-              <div className="h-2 rounded-full bg-zinc-800 overflow-hidden">
-                <div className="h-full w-full rounded-full bg-emerald-500" />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2">
-              {[
-                { label: 'Celulares', Icon: Smartphone },
-                { label: 'Tablets', Icon: Tablet },
-                { label: 'Laptops/PC', Icon: Laptop },
-                { label: 'Sistemas', Icon: Terminal }
-              ].map(({ label, Icon }) => (
-                <div
-                  key={label}
-                  className="rounded-xl bg-zinc-900 border border-zinc-800 p-2.5 text-center"
+            <div className="space-y-2">
+              {QUICK_AREAS.map(({ id, title, desc, Icon }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => onSelectCategory(id)}
+                  className="group w-full flex items-center justify-between gap-3 rounded-2xl bg-zinc-900/90 hover:bg-zinc-800/90 border border-zinc-800 hover:border-emerald-500/40 p-3.5 text-left transition active:scale-[0.99]"
                 >
-                  <Icon className="w-4 h-4 text-zinc-200 mx-auto mb-1" />
-                  <p className="text-[10px] font-bold text-zinc-300">{label}</p>
-                </div>
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-10 h-10 rounded-xl bg-zinc-800 group-hover:bg-emerald-500/15 flex items-center justify-center shrink-0 transition">
+                      <Icon className="w-5 h-5 text-white group-hover:text-emerald-400 transition" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="font-display font-bold text-sm text-white">{title}</p>
+                      <p className="text-[11px] text-zinc-400 truncate">{desc}</p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-emerald-400 shrink-0 transition" />
+                </button>
               ))}
             </div>
           </div>

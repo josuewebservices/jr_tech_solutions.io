@@ -36,9 +36,7 @@ export const ServicesSection: React.FC = () => {
                 type="button"
                 onClick={() => setTab(id)}
                 className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ${
-                  tab === id
-                    ? 'bg-white text-zinc-950 shadow'
-                    : 'text-zinc-400 hover:text-white'
+                  tab === id ? 'bg-white text-zinc-950 shadow' : 'text-zinc-400 hover:text-white'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -54,13 +52,10 @@ export const ServicesSection: React.FC = () => {
               key={srv.title}
               className="rounded-2xl bg-[#121215] border border-zinc-800 hover:border-zinc-600 p-5 flex flex-col justify-between gap-4 transition"
             >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-[11px] font-bold">
-                  <span className="inline-flex items-center gap-1 text-zinc-400">
-                    <Clock className="w-3.5 h-3.5" /> {srv.time}
-                  </span>
-                  <span className="text-emerald-400">{srv.priceHint}</span>
-                </div>
+              <div className="space-y-2.5">
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-bold text-zinc-300">
+                  <Clock className="w-3.5 h-3.5 text-emerald-400" /> {srv.time}
+                </span>
                 <h3 className="font-display font-bold text-white text-base leading-snug">
                   {srv.title}
                 </h3>
@@ -68,14 +63,14 @@ export const ServicesSection: React.FC = () => {
               </div>
               <a
                 href={waLink(
-                  `Hola ${BUSINESS.name}, quiero información y presupuesto sobre: *${srv.title}*.`
+                  `Hola ${BUSINESS.name}, quiero consultar el precio según mi modelo para: *${srv.title}*.`
                 )}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-zinc-900 border border-zinc-800 hover:bg-emerald-500 hover:border-emerald-500 text-zinc-200 hover:text-zinc-950 py-2.5 text-xs font-extrabold transition"
               >
                 <MessageCircle className="w-3.5 h-3.5" />
-                Cotizar por WhatsApp
+                Consultar precio
               </a>
             </div>
           ))}

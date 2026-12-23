@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -20,7 +20,15 @@ import {
 } from '../data/catalog';
 import { submitPublicLead } from '../lib/firebase';
 
-export const QuickQuoteWizard: React.FC = () => {
+interface QuickQuoteWizardProps {
+  presetDevice?: DeviceType | null;
+  presetNonce?: number;
+}
+
+export const QuickQuoteWizard: React.FC<QuickQuoteWizardProps> = ({
+  presetDevice,
+  presetNonce
+}) => {
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [device, setDevice] = useState<DeviceType>('phone');
   const [brand, setBrand] = useState('');
@@ -30,6 +38,16 @@ export const QuickQuoteWizard: React.FC = () => {
   const [clientName, setClientName] = useState('');
   const [clientPhone, setClientPhone] = useState('');
   const [sent, setSent] = useState(false);
+
+  useEffect(() => {
+    if (!presetDevice || !presetNonce) return;
+    setDevice(presetDevice);
+    setBrand('');
+    setIssueLabel('');
+    setCustomIssue('');
+    setSent(false);
+    setStep(2);
+  }, [presetDevice, presetNonce]);
 
   const selectedIssueObj = ISSUES_BY_DEVICE[device].find((i) => i.label === issueLabel);
   const finalIssue = customIssue.trim() || issueLabel || 'Consulta general';
@@ -43,13 +61,12 @@ export const QuickQuoteWizard: React.FC = () => {
 
   const handleSendWhatsApp = async () => {
     const message = [
-      `Hola *${BUSINESS.name}*, quiero cotizar un servicio:`,
+      `Hola *${BUSINESS.name}*, quiero cotizar el precio exacto para:`,
       ``,
       `• Categoría: ${DEVICE_LABELS[device]}`,
       `• Marca / Sistema: ${brand || 'Por confirmar'}`,
       model.trim() ? `• Modelo / Detalle: ${model.trim()}` : '',
       `• Solicitud / Falla: ${finalIssue}`,
-      selectedIssueObj ? `• Ref. web vista: ${selectedIssueObj.priceRange}` : '',
       clientName.trim() ? `• Mi nombre: ${clientName.trim()}` : '',
       clientPhone.trim() ? `• Mi WhatsApp: ${clientPhone.trim()}` : ''
     ]
@@ -64,7 +81,7 @@ export const QuickQuoteWizard: React.FC = () => {
       brand: brand || 'No especificada',
       model: model.trim(),
       issue: finalIssue,
-      estimatedRange: selectedIssueObj?.priceRange || 'Diagnóstico previo',
+      estimatedRange: selectedIssueObj?.turnaround || 'Por confirmar',
       clientName: clientName.trim(),
       clientPhone: clientPhone.trim()
     });
@@ -87,10 +104,11 @@ export const QuickQuoteWizard: React.FC = () => {
             Cotizador Express
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-white">
-            Obtén un precio estimado en 3 pasos
+            Pide tu precio exacto en 3 pasos
           </h2>
           <p className="text-sm text-zinc-400">
-            Elige tu equipo o servicio de sistemas y te respondemos directo por WhatsApp.
+            Elige tu equipo o servicio de sistemas y te respondemos con el precio real del día por
+            WhatsApp.
           </p>
         </div>
 
@@ -194,8 +212,9 @@ export const QuickQuoteWizard: React.FC = () => {
                       }`}
                     >
                       <p className="text-xs font-bold">{iss.label}</p>
-                      <p className="text-[11px] text-emerald-400 font-semibold mt-0.5">
-                        {iss.priceRange} · {iss.turnaround}
+                      <p className="text-[11px] text-zinc-400 mt-0.5 inline-flex items-center gap-1">
+                        <Clock className="w-3 h-3 text-emerald-400" />
+                        Tiempo aprox.: {iss.turnaround}
                       </p>
                     </button>
                   ))}
@@ -207,7 +226,7 @@ export const QuickQuoteWizard: React.FC = () => {
                   type="text"
                   value={model}
                   onChange={(e) => setModel(e.target.value)}
-                  placeholder="Modelo o detalle (ej: A54, Pavilion 15, Win 11)"
+                  placeholder="Modelo exacto (ej: A54, Pavilion 15, Win 11)"
                   className="rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
                 <input
@@ -235,29 +254,41 @@ export const QuickQuoteWizard: React.FC = () => {
                   onClick={() => setStep(3)}
                   className="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold px-5 py-3 text-sm transition"
                 >
-                  Ver estimación <ArrowRight className="w-4 h-4" />
+                  Continuar <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
             </div>
           )}
 
-          {/* Step 3: Estimate & WhatsApp */}
+          {/* Step 3: Summary & WhatsApp */}
           {step === 3 && (
             <div className="space-y-5">
-              <div className="rounded-2xl bg-zinc-900 border border-emerald-500/30 p-5 text-center space-y-2">
-                <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
-                  Estimación referencial
-                </p>
-                <p className="font-display text-3xl sm:text-4xl font-bold text-white">
-                  {selectedIssueObj ? selectedIssueObj.priceRange : 'Diagnóstico gratis'}
-                </p>
-                <p className="text-xs text-zinc-300 inline-flex items-center gap-1.5 justify-center">
-                  <Clock className="w-3.5 h-3.5 text-emerald-400" />
-                  Tiempo estimado: {selectedIssueObj ? selectedIssueObj.turnaround : 'Según revisión'}
-                </p>
-                <p className="text-xs text-zinc-400 pt-1">
-                  {DEVICE_LABELS[device]} · {brand || 'Por confirmar'} {model} · {finalIssue}
-                </p>
+              <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-5 space-y-3">
+                <div className="flex items-center justify-between border-b border-zinc-800 pb-2.5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                    Resumen de tu consulta
+                  </p>
+                  <span className="text-xs font-semibold text-zinc-400 inline-flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5 text-emerald-400" />
+                    {selectedIssueObj ? selectedIssueObj.turnaround : 'Según revisión'}
+                  </span>
+                </div>
+                <div className="grid sm:grid-cols-2 gap-2.5 text-sm">
+                  <div>
+                    <p className="text-[11px] text-zinc-500 uppercase font-bold">Categoría</p>
+                    <p className="text-white font-bold">{DEVICE_LABELS[device]}</p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] text-zinc-500 uppercase font-bold">Marca / Sistema</p>
+                    <p className="text-white font-bold">
+                      {brand || 'Por confirmar'} {model.trim()}
+                    </p>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <p className="text-[11px] text-zinc-500 uppercase font-bold">Solicitud / Falla</p>
+                    <p className="text-zinc-200 font-semibold">{finalIssue}</p>
+                  </div>
+                </div>
               </div>
 
               <div className="grid sm:grid-cols-2 gap-3">
@@ -280,7 +311,7 @@ export const QuickQuoteWizard: React.FC = () => {
               {sent && (
                 <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 px-4 py-3 text-xs text-emerald-300 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
-                  ¡Listo! Abrimos WhatsApp con tu cotización lista para enviar a {BUSINESS.whatsappDisplay}.
+                  ¡Listo! Abrimos WhatsApp con tu consulta lista para enviar a {BUSINESS.whatsappDisplay}.
                 </div>
               )}
 
@@ -299,12 +330,12 @@ export const QuickQuoteWizard: React.FC = () => {
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-extrabold px-6 py-3.5 text-sm shadow-xl shadow-emerald-500/20 transition active:scale-[0.98]"
                 >
                   <MessageCircle className="w-5 h-5" />
-                  Enviar Cotización por WhatsApp
+                  Recibir precio exacto por WhatsApp
                 </button>
               </div>
 
               <p className="text-[11px] text-center text-zinc-500">
-                * El precio final se confirma al verificar modelo/repuesto. Todos los trabajos se prueban al 100% contigo al entregar.
+                Te respondemos con el costo real del día según tu modelo exacto. Todos los equipos se prueban al 100% contigo al entregar.
               </p>
             </div>
           )}

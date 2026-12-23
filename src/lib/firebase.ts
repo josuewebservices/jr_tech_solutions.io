@@ -46,92 +46,24 @@ export interface PublicTicket {
   updatedAt: string;
 }
 
-const DEMO_TICKETS: Record<string, PublicTicket> = {
-  'JRT-1001': {
-    code: 'JRT-1001',
-    workshopName: 'Jr Tech Solutions',
-    deviceType: 'phone',
-    brand: 'Samsung',
-    model: 'Galaxy A54 5G',
-    status: 'ready',
-    reportedIssue: 'Pantalla quebrada tras caída, sin imagen.',
-    diagnosis: 'Módulo OLED instalado. Listo para probarlo juntos al momento de retirar.',
-    estimatedTotal: 700,
-    depositPaid: 200,
-    balance: 500,
-    currency: 'Bs',
-    warrantyDays: 0,
-    estimatedDelivery: 'Hoy',
-    updatedAt: new Date().toISOString()
-  },
-  'JRT-1002': {
-    code: 'JRT-1002',
-    workshopName: 'Jr Tech Solutions',
-    deviceType: 'computer',
-    brand: 'HP',
-    model: 'Pavilion 15-eg',
-    status: 'in_repair',
-    reportedIssue: 'Muy lenta y se calienta al trabajar.',
-    diagnosis: 'Limpieza interna, cambio de pasta térmica e instalación de SSD NVMe 500GB.',
-    estimatedTotal: 700,
-    depositPaid: 300,
-    balance: 400,
-    currency: 'Bs',
-    warrantyDays: 0,
-    estimatedDelivery: 'Mañana',
-    updatedAt: new Date().toISOString()
-  },
-  'JRT-1003': {
-    code: 'JRT-1003',
-    workshopName: 'Jr Tech Solutions',
-    deviceType: 'tablet',
-    brand: 'Apple',
-    model: 'iPad 9na Gen 10.2"',
-    status: 'waiting_approval',
-    reportedIssue: 'Vidrio táctil estrellado en la esquina inferior.',
-    diagnosis: 'LCD intacto. Solo requiere reemplazo de glass táctil.',
-    estimatedTotal: 500,
-    depositPaid: 0,
-    balance: 500,
-    currency: 'Bs',
-    warrantyDays: 0,
-    estimatedDelivery: '48 horas tras aprobación',
-    updatedAt: new Date().toISOString()
-  },
-  'JRT-1004': {
-    code: 'JRT-1004',
-    workshopName: 'Jr Tech Solutions',
-    deviceType: 'software',
-    brand: 'Windows 11',
-    model: 'Asus VivoBook 15',
-    status: 'delivered',
-    reportedIssue: 'Sistema lento, virus y necesidad de respaldo + Office.',
-    diagnosis: 'Respaldo completo, formateo limpio, drivers oficiales y optimización finalizada.',
-    estimatedTotal: 160,
-    depositPaid: 160,
-    balance: 0,
-    currency: 'Bs',
-    warrantyDays: 0,
-    estimatedDelivery: 'Entregado',
-    updatedAt: new Date().toISOString()
-  }
-};
+export type TicketLookupResult =
+  | { status: 'found'; ticket: PublicTicket }
+  | { status: 'not_found' }
+  | { status: 'whatsapp_fallback' };
 
-export async function fetchPublicTicket(
-  rawCode: string
-): Promise<{ ticket: PublicTicket | null; isDemoFallback: boolean }> {
+export async function fetchPublicTicket(rawCode: string): Promise<TicketLookupResult> {
   const code = rawCode.trim().toUpperCase();
-  if (!code) return { ticket: null, isDemoFallback: false };
+  if (!code) return { status: 'not_found' };
 
-  if (db) {
-    const snap = await getDoc(doc(db, 'public_tickets', code));
-    if (snap.exists()) {
-      return { ticket: snap.data() as PublicTicket, isDemoFallback: false };
-    }
-    return { ticket: null, isDemoFallback: false };
+  if (!db) {
+    return { status: 'whatsapp_fallback' };
   }
 
-  return { ticket: DEMO_TICKETS[code] || null, isDemoFallback: true };
+  const snap = await getDoc(doc(db, 'public_tickets', code));
+  if (snap.exists()) {
+    return { status: 'found', ticket: snap.data() as PublicTicket };
+  }
+  return { status: 'not_found' };
 }
 
 export async function submitPublicLead(lead: {

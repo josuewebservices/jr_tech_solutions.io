@@ -1,43 +1,32 @@
 import React, { useState } from 'react';
-import { ChevronDown, Star } from 'lucide-react';
-import { FAQS, REVIEWS } from '../data/catalog';
+import { ChevronDown } from 'lucide-react';
+import { COMPATIBLE_BRANDS, FAQS } from '../data/catalog';
 
 export const TestimonialsAndFaq: React.FC = () => {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
     <section id="preguntas" className="py-16 bg-zinc-950/60 border-t border-zinc-800/80">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 space-y-16">
-        {/* Reviews */}
-        <div>
-          <div className="text-center mb-8 space-y-2">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-16">
+        {/* Compatible Brands & Platforms */}
+        <div className="text-center space-y-6">
+          <div className="space-y-2">
             <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-400">
-              Confianza real
+              Cobertura amplia
             </span>
             <h2 className="font-display text-2xl sm:text-4xl font-bold text-white">
-              Lo que dicen nuestros clientes
+              Marcas y plataformas que atendemos
             </h2>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {REVIEWS.map((rev) => (
-              <div
-                key={rev.name}
-                className="rounded-2xl bg-[#121215] border border-zinc-800 p-5 flex flex-col justify-between gap-4"
+          <div className="flex flex-wrap items-center justify-center gap-2.5 max-w-3xl mx-auto">
+            {COMPATIBLE_BRANDS.map((brand) => (
+              <span
+                key={brand}
+                className="px-4 py-2 rounded-xl bg-[#121215] border border-zinc-800 text-xs sm:text-sm font-bold text-zinc-200"
               >
-                <div className="space-y-2.5">
-                  <div className="flex gap-0.5 text-emerald-400">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-emerald-400" />
-                    ))}
-                  </div>
-                  <p className="text-xs text-zinc-300 leading-relaxed">“{rev.text}”</p>
-                </div>
-                <div className="border-t border-zinc-800 pt-3">
-                  <p className="font-display font-bold text-white text-sm">{rev.name}</p>
-                  <p className="text-[11px] text-zinc-400 font-semibold">{rev.device}</p>
-                </div>
-              </div>
+                {brand}
+              </span>
             ))}
           </div>
         </div>
