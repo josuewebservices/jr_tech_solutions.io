@@ -11,7 +11,7 @@ export const TestimonialsAndFaq: React.FC = () => {
         {/* Reviews */}
         <div>
           <div className="text-center mb-8 space-y-2">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-amber-400">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-400">
               Confianza real
             </span>
             <h2 className="font-display text-2xl sm:text-4xl font-bold text-white">
@@ -23,19 +23,19 @@ export const TestimonialsAndFaq: React.FC = () => {
             {REVIEWS.map((rev) => (
               <div
                 key={rev.name}
-                className="rounded-2xl bg-[#111114] border border-zinc-800 p-5 flex flex-col justify-between gap-4"
+                className="rounded-2xl bg-[#121215] border border-zinc-800 p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-2.5">
-                  <div className="flex gap-0.5 text-amber-400">
+                  <div className="flex gap-0.5 text-emerald-400">
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-400" />
+                      <Star key={i} className="w-4 h-4 fill-emerald-400" />
                     ))}
                   </div>
                   <p className="text-xs text-zinc-300 leading-relaxed">“{rev.text}”</p>
                 </div>
                 <div className="border-t border-zinc-800 pt-3">
                   <p className="font-display font-bold text-white text-sm">{rev.name}</p>
-                  <p className="text-[11px] text-amber-400 font-semibold">{rev.device}</p>
+                  <p className="text-[11px] text-zinc-400 font-semibold">{rev.device}</p>
                 </div>
               </div>
             ))}
@@ -45,7 +45,7 @@ export const TestimonialsAndFaq: React.FC = () => {
         {/* FAQ */}
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-8 space-y-2">
-            <span className="text-xs font-extrabold uppercase tracking-widest text-amber-400">
+            <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-400">
               Dudas frecuentes
             </span>
             <h2 className="font-display text-2xl sm:text-4xl font-bold text-white">
@@ -59,7 +59,7 @@ export const TestimonialsAndFaq: React.FC = () => {
               return (
                 <div
                   key={faq.q}
-                  className="rounded-2xl bg-[#111114] border border-zinc-800 overflow-hidden"
+                  className="rounded-2xl bg-[#121215] border border-zinc-800 overflow-hidden"
                 >
                   <button
                     type="button"
@@ -68,13 +68,13 @@ export const TestimonialsAndFaq: React.FC = () => {
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
-                      className={`w-4 h-4 text-amber-400 shrink-0 transition-transform ${
+                      className={`w-4 h-4 text-emerald-400 shrink-0 transition-transform ${
                         isOpen ? 'rotate-180' : ''
                       }`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="px-5 pb-4 text-xs sm:text-sm text-zinc-300 leading-relaxed border-t border-zinc-800/70 pt-3">
+                    <div className="px-5 pb-4 text-xs sm:text-sm text-zinc-400 leading-relaxed border-t border-zinc-800/70 pt-3">
                       {faq.a}
                     </div>
                   )}

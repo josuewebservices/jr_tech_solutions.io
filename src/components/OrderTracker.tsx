@@ -40,13 +40,13 @@ function getStepIndex(status: PublicTicket['status']): number {
 
 const DeviceBadgeIcon: React.FC<{ type: DeviceType }> = ({ type }) =>
   type === 'phone' ? (
-    <Smartphone className="w-4 h-4 text-amber-400" />
+    <Smartphone className="w-4 h-4 text-zinc-300" />
   ) : type === 'tablet' ? (
-    <Tablet className="w-4 h-4 text-orange-400" />
+    <Tablet className="w-4 h-4 text-zinc-300" />
   ) : type === 'computer' ? (
-    <Laptop className="w-4 h-4 text-amber-300" />
+    <Laptop className="w-4 h-4 text-zinc-300" />
   ) : (
-    <Terminal className="w-4 h-4 text-emerald-400" />
+    <Terminal className="w-4 h-4 text-zinc-300" />
   );
 
 export const OrderTracker: React.FC = () => {
@@ -97,7 +97,7 @@ export const OrderTracker: React.FC = () => {
     <section id="rastrear" className="py-16">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-8 space-y-2">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-amber-400">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-400">
             Transparencia Total
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-white">
@@ -116,13 +116,13 @@ export const OrderTracker: React.FC = () => {
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
               placeholder="Ej: JRT-1001"
-              className="w-full rounded-2xl bg-[#111114] border border-zinc-700 pl-12 pr-4 py-3.5 text-sm font-mono font-bold text-white uppercase placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-500"
+              className="w-full rounded-2xl bg-[#121215] border border-zinc-800 pl-12 pr-4 py-3.5 text-sm font-mono font-bold text-white uppercase placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
             />
           </div>
           <button
             type="submit"
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold px-6 py-3.5 text-sm transition disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold px-6 py-3.5 text-sm transition disabled:opacity-50"
           >
             {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Consultar'}
           </button>
@@ -139,7 +139,7 @@ export const OrderTracker: React.FC = () => {
                   setCode(sample);
                   runSearch(sample);
                 }}
-                className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 font-mono font-bold text-amber-300 transition"
+                className="px-2.5 py-1 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-emerald-500/50 font-mono font-bold text-zinc-200 transition"
               >
                 {sample}
               </button>
@@ -159,31 +159,31 @@ export const OrderTracker: React.FC = () => {
         )}
 
         {ticket && (
-          <div className="rounded-3xl bg-[#111114] border border-zinc-800 p-5 sm:p-7 shadow-2xl space-y-5">
+          <div className="rounded-3xl bg-[#121215] border border-zinc-800 p-5 sm:p-7 shadow-2xl space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800 pb-4">
               <div>
                 <div className="flex items-center gap-2">
                   <DeviceBadgeIcon type={ticket.deviceType} />
-                  <span className="font-mono font-extrabold text-amber-400 text-lg">
+                  <span className="font-mono font-extrabold text-white text-lg">
                     {ticket.code}
                   </span>
                   {isDemoFallback && (
-                    <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-300 text-[10px] font-bold">
                       Demo
                     </span>
                   )}
                 </div>
-                <p className="font-display font-bold text-white text-base mt-0.5">
+                <p className="font-display font-bold text-zinc-200 text-base mt-0.5">
                   {ticket.brand} {ticket.model}
                 </p>
               </div>
               <span
                 className={`self-start px-3.5 py-1.5 rounded-full text-xs font-extrabold border ${
                   ticket.status === 'ready' || ticket.status === 'delivered'
-                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                    ? 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30'
                     : ticket.status === 'cancelled'
                       ? 'bg-rose-500/15 text-rose-300 border-rose-500/30'
-                      : 'bg-amber-500/15 text-amber-300 border-amber-500/30'
+                      : 'bg-zinc-800 text-zinc-200 border-zinc-700'
                 }`}
               >
                 {STATUS_LABELS[ticket.status]}
@@ -198,7 +198,7 @@ export const OrderTracker: React.FC = () => {
                     <div key={st.key} className="text-center space-y-1.5">
                       <div
                         className={`h-2 rounded-full transition ${
-                          done ? 'bg-gradient-to-r from-amber-400 to-emerald-400' : 'bg-zinc-800'
+                          done ? 'bg-emerald-500' : 'bg-zinc-800'
                         }`}
                       />
                       <span
@@ -214,7 +214,7 @@ export const OrderTracker: React.FC = () => {
               </div>
             )}
 
-            <div className="grid sm:grid-cols-2 gap-3 text-sm bg-zinc-900/80 border border-zinc-800/80 rounded-2xl p-4">
+            <div className="grid sm:grid-cols-2 gap-3 text-sm bg-zinc-900 border border-zinc-800/80 rounded-2xl p-4">
               <div>
                 <p className="text-[11px] font-bold text-zinc-400 uppercase">Falla / Solicitud</p>
                 <p className="text-zinc-200 mt-0.5">{ticket.reportedIssue}</p>
@@ -242,7 +242,7 @@ export const OrderTracker: React.FC = () => {
               </div>
               <div className="rounded-xl bg-zinc-900 border border-zinc-800/80 p-3">
                 <p className="text-[10px] font-bold text-zinc-400 uppercase">Saldo</p>
-                <p className="font-mono font-extrabold text-amber-300 text-base">
+                <p className="font-mono font-extrabold text-zinc-100 text-base">
                   {ticket.currency} {ticket.balance}
                 </p>
               </div>
@@ -251,7 +251,7 @@ export const OrderTracker: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
               <div className="flex flex-wrap items-center gap-3 text-xs text-zinc-400">
                 <span className="inline-flex items-center gap-1">
-                  <CheckCircle2 className="w-4 h-4 text-amber-400" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   Prueba presencial al retirar
                 </span>
                 {ticket.estimatedDelivery && (

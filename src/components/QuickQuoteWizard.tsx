@@ -83,7 +83,7 @@ export const QuickQuoteWizard: React.FC = () => {
     <section id="cotizador" className="py-16 bg-zinc-950/60 border-y border-zinc-800/80">
       <div className="max-w-4xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-8 space-y-2">
-          <span className="text-xs font-extrabold uppercase tracking-widest text-amber-400">
+          <span className="text-xs font-extrabold uppercase tracking-widest text-emerald-400">
             Cotizador Express
           </span>
           <h2 className="font-display text-2xl sm:text-4xl font-bold text-white">
@@ -94,20 +94,24 @@ export const QuickQuoteWizard: React.FC = () => {
           </p>
         </div>
 
-        <div className="rounded-3xl bg-[#111114] border border-zinc-800 p-5 sm:p-8 shadow-2xl shadow-black/40">
+        <div className="rounded-3xl bg-[#121215] border border-zinc-800 p-5 sm:p-8 shadow-2xl shadow-black/50">
           {/* Progress indicator */}
           <div className="flex items-center justify-center gap-2 mb-7">
             {[1, 2, 3].map((n) => (
               <div key={n} className="flex items-center gap-2">
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black transition ${
-                    step >= n ? 'bg-amber-500 text-zinc-950' : 'bg-zinc-800 text-zinc-500'
+                    step === n
+                      ? 'bg-white text-zinc-950'
+                      : step > n
+                        ? 'bg-emerald-500 text-zinc-950'
+                        : 'bg-zinc-800 text-zinc-500'
                   }`}
                 >
                   {n}
                 </div>
                 {n < 3 && (
-                  <div className={`w-10 sm:w-16 h-1 rounded-full ${step > n ? 'bg-amber-500' : 'bg-zinc-800'}`} />
+                  <div className={`w-10 sm:w-16 h-1 rounded-full ${step > n ? 'bg-emerald-500' : 'bg-zinc-800'}`} />
                 )}
               </div>
             ))}
@@ -132,10 +136,10 @@ export const QuickQuoteWizard: React.FC = () => {
                     key={id}
                     type="button"
                     onClick={() => handleSelectDevice(id)}
-                    className="group rounded-2xl bg-zinc-900 hover:bg-zinc-800/90 border border-zinc-800 hover:border-amber-400/70 p-5 text-center transition active:scale-[0.98]"
+                    className="group rounded-2xl bg-zinc-900 hover:bg-zinc-800/90 border border-zinc-800 hover:border-zinc-600 p-5 text-center transition active:scale-[0.98]"
                   >
-                    <div className="w-12 h-12 mx-auto rounded-2xl bg-amber-500/10 group-hover:bg-amber-500/20 flex items-center justify-center mb-3 transition">
-                      <Icon className="w-6 h-6 text-amber-400" />
+                    <div className="w-12 h-12 mx-auto rounded-2xl bg-zinc-800 group-hover:bg-emerald-500/15 flex items-center justify-center mb-3 transition">
+                      <Icon className="w-6 h-6 text-white group-hover:text-emerald-400 transition" />
                     </div>
                     <p className="font-display font-bold text-white text-base">{title}</p>
                     <p className="text-[11px] text-zinc-400 mt-1">{sub}</p>
@@ -149,7 +153,7 @@ export const QuickQuoteWizard: React.FC = () => {
           {step === 2 && (
             <div className="space-y-5">
               <div>
-                <p className="text-xs font-extrabold uppercase text-amber-400 mb-2">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-zinc-400 mb-2">
                   {device === 'software' ? 'Sistema / Plataforma' : `Marca de tu ${DEVICE_LABELS[device]}`}
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -160,7 +164,7 @@ export const QuickQuoteWizard: React.FC = () => {
                       onClick={() => setBrand(b)}
                       className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
                         brand === b
-                          ? 'bg-amber-500 text-zinc-950 border-amber-500'
+                          ? 'bg-white text-zinc-950 border-white'
                           : 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-zinc-600'
                       }`}
                     >
@@ -171,7 +175,7 @@ export const QuickQuoteWizard: React.FC = () => {
               </div>
 
               <div>
-                <p className="text-xs font-extrabold uppercase text-amber-400 mb-2">
+                <p className="text-xs font-extrabold uppercase tracking-wider text-zinc-400 mb-2">
                   ¿Qué necesitas resolver?
                 </p>
                 <div className="grid sm:grid-cols-2 gap-2">
@@ -185,12 +189,12 @@ export const QuickQuoteWizard: React.FC = () => {
                       }}
                       className={`rounded-xl p-3 border text-left transition ${
                         issueLabel === iss.label
-                          ? 'bg-amber-500/15 border-amber-400 text-white'
+                          ? 'bg-emerald-500/10 border-emerald-500/60 text-white'
                           : 'bg-zinc-900 border-zinc-800 text-zinc-300 hover:border-zinc-600'
                       }`}
                     >
                       <p className="text-xs font-bold">{iss.label}</p>
-                      <p className="text-[11px] text-amber-300 font-semibold mt-0.5">
+                      <p className="text-[11px] text-emerald-400 font-semibold mt-0.5">
                         {iss.priceRange} · {iss.turnaround}
                       </p>
                     </button>
@@ -204,7 +208,7 @@ export const QuickQuoteWizard: React.FC = () => {
                   value={model}
                   onChange={(e) => setModel(e.target.value)}
                   placeholder="Modelo o detalle (ej: A54, Pavilion 15, Win 11)"
-                  className="rounded-xl bg-zinc-900 border border-zinc-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
                 <input
                   type="text"
@@ -214,7 +218,7 @@ export const QuickQuoteWizard: React.FC = () => {
                     if (e.target.value) setIssueLabel('');
                   }}
                   placeholder="O describe otra falla o requerimiento..."
-                  className="rounded-xl bg-zinc-900 border border-zinc-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                  className="rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
@@ -229,7 +233,7 @@ export const QuickQuoteWizard: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setStep(3)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold px-5 py-3 text-sm transition"
+                  className="inline-flex items-center gap-2 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-extrabold px-5 py-3 text-sm transition"
                 >
                   Ver estimación <ArrowRight className="w-4 h-4" />
                 </button>
@@ -240,15 +244,15 @@ export const QuickQuoteWizard: React.FC = () => {
           {/* Step 3: Estimate & WhatsApp */}
           {step === 3 && (
             <div className="space-y-5">
-              <div className="rounded-2xl bg-gradient-to-br from-amber-500/15 to-orange-500/10 border border-amber-500/30 p-5 text-center space-y-2">
-                <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
+              <div className="rounded-2xl bg-zinc-900 border border-emerald-500/30 p-5 text-center space-y-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-emerald-400">
                   Estimación referencial
                 </p>
                 <p className="font-display text-3xl sm:text-4xl font-bold text-white">
                   {selectedIssueObj ? selectedIssueObj.priceRange : 'Diagnóstico gratis'}
                 </p>
                 <p className="text-xs text-zinc-300 inline-flex items-center gap-1.5 justify-center">
-                  <Clock className="w-3.5 h-3.5 text-amber-400" />
+                  <Clock className="w-3.5 h-3.5 text-emerald-400" />
                   Tiempo estimado: {selectedIssueObj ? selectedIssueObj.turnaround : 'Según revisión'}
                 </p>
                 <p className="text-xs text-zinc-400 pt-1">
@@ -262,14 +266,14 @@ export const QuickQuoteWizard: React.FC = () => {
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Tu nombre (opcional)"
-                  className="rounded-xl bg-zinc-900 border border-zinc-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
                 <input
                   type="tel"
                   value={clientPhone}
                   onChange={(e) => setClientPhone(e.target.value)}
                   placeholder="Tu WhatsApp (opcional)"
-                  className="rounded-xl bg-zinc-900 border border-zinc-700 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="rounded-xl bg-zinc-900 border border-zinc-800 px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 

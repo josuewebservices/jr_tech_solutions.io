@@ -9,8 +9,9 @@ export const FooterAndFloatingCTA: React.FC = () => {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-white flex items-center justify-center relative">
                 <Wrench className="w-4 h-4 text-zinc-950" strokeWidth={2.5} />
+                <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-[#050506]" />
               </div>
               <span className="font-display font-bold text-white text-lg">{BUSINESS.name}</span>
             </div>
@@ -24,22 +25,22 @@ export const FooterAndFloatingCTA: React.FC = () => {
             <p className="font-extrabold text-white uppercase tracking-wider">Servicios</p>
             <ul className="space-y-1.5 text-zinc-400">
               <li>
-                <a href="#servicios" className="hover:text-amber-400">
+                <a href="#servicios" className="hover:text-white">
                   Reparación de Celulares
                 </a>
               </li>
               <li>
-                <a href="#servicios" className="hover:text-amber-400">
+                <a href="#servicios" className="hover:text-white">
                   Reparación de Tablets / iPad
                 </a>
               </li>
               <li>
-                <a href="#servicios" className="hover:text-amber-400">
+                <a href="#servicios" className="hover:text-white">
                   Laptops y PC
                 </a>
               </li>
               <li>
-                <a href="#servicios" className="hover:text-amber-400">
+                <a href="#servicios" className="hover:text-white">
                   Sistemas y Software
                 </a>
               </li>
@@ -50,17 +51,17 @@ export const FooterAndFloatingCTA: React.FC = () => {
             <p className="font-extrabold text-white uppercase tracking-wider">Enlaces rápidos</p>
             <ul className="space-y-1.5 text-zinc-400">
               <li>
-                <a href="#cotizador" className="hover:text-amber-400">
+                <a href="#cotizador" className="hover:text-white">
                   Cotizador Express
                 </a>
               </li>
               <li>
-                <a href="#rastrear" className="hover:text-amber-400">
+                <a href="#rastrear" className="hover:text-white">
                   Rastrear mi Equipo
                 </a>
               </li>
               <li>
-                <a href="#preguntas" className="hover:text-amber-400">
+                <a href="#preguntas" className="hover:text-white">
                   Política de entrega y FAQ
                 </a>
               </li>
@@ -82,13 +83,13 @@ export const FooterAndFloatingCTA: React.FC = () => {
               href={waLink('Hola Jr Tech Solutions, quisiera ver sus horarios de atención.')}
               target="_blank"
               rel="noreferrer"
-              className="flex items-start gap-2 hover:text-amber-400 transition"
+              className="flex items-start gap-2 hover:text-white transition"
             >
-              <Clock className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
+              <Clock className="w-4 h-4 shrink-0 mt-0.5 text-zinc-400" />
               <span>{BUSINESS.hours}</span>
             </a>
             <p className="flex items-start gap-2">
-              <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
+              <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-zinc-400" />
               {BUSINESS.location}
             </p>
           </div>
@@ -118,16 +119,16 @@ export const FooterAndFloatingCTA: React.FC = () => {
             href={waLink('Hola Jr Tech Solutions, quiero cotizar mi equipo.')}
             target="_blank"
             rel="noreferrer"
-            className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold py-3 text-xs shadow-lg shadow-emerald-500/20"
+            className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 text-zinc-950 font-extrabold py-3 text-xs shadow-lg shadow-emerald-500/15"
           >
             <MessageCircle className="w-4 h-4" />
             Cotizar por WhatsApp
           </a>
           <a
             href="#rastrear"
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-zinc-900 border border-zinc-700 text-white font-bold px-4 py-3 text-xs"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-zinc-900 border border-zinc-800 text-white font-bold px-4 py-3 text-xs"
           >
-            <Search className="w-4 h-4 text-amber-400" />
+            <Search className="w-4 h-4 text-zinc-200" />
             Rastrear
           </a>
         </div>
