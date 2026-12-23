@@ -1,5 +1,4 @@
-import { initializeApp, getApps, getApp } from 'firebase/app';
-import { addDoc, collection, doc, getDoc, getFirestore, type Firestore } from 'firebase/firestore';
+import type { Firestore } from 'firebase/firestore';
 import type { DeviceType } from '../data/catalog';
 
 const firebaseConfig = {
@@ -14,10 +13,21 @@ export const isFirebaseConfigured = Boolean(
   firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId
 );
 
-let db: Firestore | null = null;
-if (isFirebaseConfigured) {
+let cachedDb: Firestore | null = null;
+
+/** Carga Firebase bajo demanda para no inflar el bundle inicial cuando no se usa. */
+async function getFirestoreDb(): Promise<Firestore | null> {
+  if (!isFirebaseConfigured) return null;
+  if (cachedDb) return cachedDb;
+
+  const [{ initializeApp, getApps, getApp }, { getFirestore }] = await Promise.all([
+    import('firebase/app'),
+    import('firebase/firestore')
+  ]);
+
   const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
-  db = getFirestore(app);
+  cachedDb = getFirestore(app);
+  return cachedDb;
 }
 
 export interface PublicTicket {
@@ -55,10 +65,12 @@ export async function fetchPublicTicket(rawCode: string): Promise<TicketLookupRe
   const code = rawCode.trim().toUpperCase();
   if (!code) return { status: 'not_found' };
 
+  const db = await getFirestoreDb();
   if (!db) {
     return { status: 'whatsapp_fallback' };
   }
 
+  const { doc, getDoc } = await import('firebase/firestore');
   const snap = await getDoc(doc(db, 'public_tickets', code));
   if (snap.exists()) {
     return { status: 'found', ticket: snap.data() as PublicTicket };
@@ -73,10 +85,12 @@ export async function submitPublicLead(lead: {
   issue: string;
   estimatedRange?: string;
   clientName?: string;
-  clientPhone?: string;
 }): Promise<void> {
-  if (!db) return;
+  if (!isFirebaseConfigured) return;
   try {
+    const db = await getFirestoreDb();
+    if (!db) return;
+    const { addDoc, collection } = await import('firebase/firestore');
     await addDoc(collection(db, 'public_leads'), {
       ...lead,
       issue: lead.issue.slice(0, 500),
